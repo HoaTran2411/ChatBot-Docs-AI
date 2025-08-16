@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .input-group { margin: 20px 0; }
+        input, button { padding: 10px; margin: 5px; }
+        .response { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chat API Test</h1>
+        
+        <div class="input-group">
+            <input type="text" id="messageInput" placeholder="Nhập tin nhắn..." value="danh sách tất cả các tài liệu">
+            <button onclick="sendMessage()">Gửi</button>
+        </div>
+        
+        <div id="response" class="response" style="display: none;"></div>
+        
+        <div class="input-group">
+            <button onclick="testHealth()">Test Health Check</button>
+            <button onclick="testDocuments()">Test Documents API</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8000/api';
+        
+        async function sendMessage() {
+            const message = document.getElementById('messageInput').value;
+            const responseDiv = document.getElementById('response');
+            
+            try {
+                responseDiv.style.display = 'block';
+                responseDiv.className = 'response';
+                responseDiv.innerHTML = 'Đang gửi tin nhắn...';
+                
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        top_k: 5
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    responseDiv.className = 'response success';
+                    responseDiv.innerHTML = `
+                        <h3>✅ Thành công!</h3>
+                        <p><strong>Tin nhắn:</strong> ${message}</p>
+                        <p><strong>Trả lời:</strong></p>
+                        <pre>${data.answer}</pre>
+                        <p><strong>Sources:</strong> ${data.sources.length}</p>
+                        <p><strong>Chunks used:</strong> ${data.chunks_used}</p>
+                        <p><strong>Total chunks:</strong> ${data.total_chunks}</p>
+                    `;
+                } else {
+                    const errorText = await response.text();
+                    responseDiv.className = 'response error';
+                    responseDiv.innerHTML = `
+                        <h3>❌ Lỗi!</h3>
+                        <p><strong>Status:</strong> ${response.status}</p>
+                        <p><strong>Error:</strong> ${errorText}</p>
+                    `;
+                }
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.innerHTML = `
+                    <h3>❌ Lỗi kết nối!</h3>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+        
+        async function testHealth() {
+            const responseDiv = document.getElementById('response');
+            
+            try {
+                responseDiv.style.display = 'block';
+                responseDiv.className = 'response';
+                responseDiv.innerHTML = 'Đang kiểm tra health...';
+                
+                const response = await fetch(`${API_BASE}/health`);
+                
+                if (response.ok) {
+                    responseDiv.className = 'response success';
+                    responseDiv.innerHTML = '<h3>✅ Backend đang hoạt động!</h3>';
+                } else {
+                    responseDiv.className = 'response error';
+                    responseDiv.innerHTML = `<h3>❌ Health check failed: ${response.status}</h3>`;
+                }
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.innerHTML = `<h3>❌ Không thể kết nối backend: ${error.message}</h3>`;
+            }
+        }
+        
+        async function testDocuments() {
+            const responseDiv = document.getElementById('response');
+            
+            try {
+                responseDiv.style.display = 'block';
+                responseDiv.className = 'response';
+                responseDiv.innerHTML = 'Đang lấy danh sách documents...';
+                
+                const response = await fetch(`${API_BASE}/documents`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    responseDiv.className = 'response success';
+                    responseDiv.innerHTML = `
+                        <h3>✅ Documents API hoạt động!</h3>
+                        <p><strong>Số documents:</strong> ${data.length}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    const errorText = await response.text();
+                    responseDiv.className = 'response error';
+                    responseDiv.innerHTML = `
+                        <h3>❌ Documents API lỗi!</h3>
+                        <p><strong>Status:</strong> ${response.status}</p>
+                        <p><strong>Error:</strong> ${errorText}</p>
+                    `;
+                }
+            } catch (error) {
+                responseDiv.className = 'response error';
+                responseDiv.innerHTML = `<h3>❌ Không thể kết nối Documents API: ${error.message}</h3>`;
+            }
+        }
+    </script>
+</body>
+</html>

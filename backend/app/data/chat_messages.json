@@ -1,0 +1,435 @@
+{
+  "5fdb88de-8dc4-49c4-bd05-307bd29e0e11": [
+    {
+      "id": "2bee005f-bd29-41c7-95e1-4b95e1175b4f",
+      "session_id": "5fdb88de-8dc4-49c4-bd05-307bd29e0e11",
+      "user_id": "test_user_123",
+      "message": "Hôm nay tôi muốn học về Python",
+      "response": "Thông tin từ tài liệu chỉ cung cấp hướng dẫn nấu món đậu rim cà chua và không liên quan đến Python. Nếu bạn muốn học về Python, tôi có thể giúp bạn với các thông tin cơ bản hoặc tài nguyên học tập về ngôn ngữ lập trình này. Bạn có muốn biết thêm về Python không?",
+      "timestamp": "2025-08-16T16:12:03.953768",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.27038854360580444
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 1
+      }
+    },
+    {
+      "id": "cd772561-4eb0-4274-be4b-b1855764fa6c",
+      "session_id": "5fdb88de-8dc4-49c4-bd05-307bd29e0e11",
+      "user_id": "test_user_123",
+      "message": "Bạn có thể giải thích về class trong Python không?",
+      "response": "Xin lỗi, nhưng thông tin từ tài liệu mà tôi có chỉ liên quan đến cách nấu món đậu rim cà chua. Tôi không có thông tin về Python hoặc các khái niệm lập trình như class trong Python. Tuy nhiên, tôi có thể giúp bạn với một số kiến thức cơ bản về class trong Python nếu bạn muốn.\n\nTrong Python, class là một khuôn mẫu để tạo ra các đối tượng. Nó cho phép bạn định nghĩa các thuộc tính (attributes) và phương thức (methods) cho các đối tượng mà bạn tạo ra từ class đó. Class giúp tổ chức mã nguồn và tái sử dụng mã một cách hiệu quả. Bạn có thể tạo nhiều đối tượng từ cùng một class, mỗi đối tượng có thể có các giá trị thuộc tính khác nhau.\n\nNếu bạn cần thêm thông tin chi tiết hoặc ví dụ cụ thể về class trong Python, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:12:08.358588",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.2814560532569885
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 1
+      }
+    },
+    {
+      "id": "648e5605-c42e-4e03-bb3c-97fc805d925e",
+      "session_id": "5fdb88de-8dc4-49c4-bd05-307bd29e0e11",
+      "user_id": "test_user_123",
+      "message": "Làm thế nào để tạo một class kế thừa từ class khác?",
+      "response": "Xin lỗi, nhưng thông tin từ tài liệu mà tôi có chỉ liên quan đến cách nấu món đậu rim cà chua. Tôi không có thông tin về lập trình Python hoặc cách tạo class kế thừa từ class khác. Tuy nhiên, tôi có thể cung cấp một số kiến thức cơ bản về kế thừa trong Python nếu bạn muốn.\n\nTrong Python, để tạo một class kế thừa từ một class khác, bạn có thể sử dụng cú pháp sau:\n\n```python\nclass ParentClass:\n    # Định nghĩa thuộc tính và phương thức của class cha\n    pass\n\nclass ChildClass(ParentClass):\n    # Định nghĩa thuộc tính và phương thức của class con\n    pass\n```\n\nTrong đó, `ChildClass` sẽ kế thừa tất cả các thuộc tính và phương thức từ `ParentClass`. Nếu bạn cần thêm thông tin chi tiết hoặc ví dụ cụ thể về kế thừa trong Python, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:12:12.698180",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.39920955896377563
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 1
+      }
+    }
+  ],
+  "4123c9ee-986c-48c3-a687-bcb7014b784c": [
+    {
+      "id": "6f3ad2df-66f9-47d5-8fb3-ad993e263b18",
+      "session_id": "4123c9ee-986c-48c3-a687-bcb7014b784c",
+      "user_id": "default_user",
+      "message": "liệt kê các tài liệu",
+      "response": "Tài liệu cung cấp thông tin về cách nấu món đậu rim cà chua, bao gồm các nguyên liệu và các bước thực hiện. Dưới đây là các tài liệu được liệt kê từ thông tin trong tài liệu:\n\n1. Nguyên liệu cần chuẩn bị:\n   - Đậu phụ (3–4 bìa)\n   - Cà chua (3 quả chín)\n   - Hành khô\n   - Dầu ăn\n   - Nước mắm\n   - Đường\n   - Tiêu xay\n\n2. Các bước thực hiện:\n   - Cắt đậu phụ thành miếng vừa ăn và chiên vàng.\n   - Rửa sạch và thái cà chua thành múi cau.\n   - Bóc vỏ và băm nhỏ hành khô.\n   - Phi thơm hành với dầu, cho cà chua vào đảo đến khi mềm, thêm nước để tạo sốt.\n   - Nêm nước mắm và đường cho vừa miệng.\n   - Cho đậu đã chiên vào chảo, đảo nhẹ và rim lửa nhỏ khoảng 5–7 phút.\n   - Rắc tiêu và hành lá thái nhỏ trước khi tắt bếp.\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:13:22.547639",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.21902945637702942
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 1
+      }
+    }
+  ],
+  "335d73d0-c589-4b9e-a7f9-0be622ba1dd4": [
+    {
+      "id": "7c0e6bf9-c76b-41ed-8377-5adf5f36df1e",
+      "session_id": "335d73d0-c589-4b9e-a7f9-0be622ba1dd4",
+      "user_id": "default_user",
+      "message": "liệt kê các tài liệu đang có",
+      "response": "Dựa trên thông tin từ tài liệu, chỉ có một tài liệu duy nhất được đề cập, đó là \"Hướng dẫn nấu món đậu rim cà chua\". Tài liệu này cung cấp các bước và nguyên liệu cần thiết để thực hiện món ăn này. Nếu bạn cần thêm thông tin hoặc tài liệu khác, vui lòng cho biết!",
+      "timestamp": "2025-08-16T16:14:09.864233",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.20185720920562744
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 1
+      }
+    }
+  ],
+  "4f4d23a6-6974-4054-9583-1d62126f2897": [],
+  "a4da9259-5507-4c1b-a8c3-ff4df9794db1": [
+    {
+      "id": "1bfe5bf0-8c09-4f28-978e-1dd9f16f9eed",
+      "session_id": "a4da9259-5507-4c1b-a8c3-ff4df9794db1",
+      "user_id": "default_user",
+      "message": "liệt kê các tài liệu",
+      "response": "Từ thông tin trong tài liệu, có hai loại tài liệu được đề cập:\n\n1. **Hướng dẫn sử dụng mô hình Text-to-Speech (TTS)**:\n   - Mô tả cách cài đặt và sử dụng mô hình TTS từ Hugging Face, bao gồm các bước như cài đặt thư viện, tải mô hình, chuẩn bị văn bản đầu vào, và phát âm thanh được tạo ra từ văn bản.\n\n2. **Hướng dẫn nấu món đậu rim cà chua**:\n   - Cung cấp công thức và hướng dẫn chi tiết để làm món đậu rim cà chua, bao gồm nguyên liệu cần chuẩn bị và các bước thực hiện.\n\nNếu bạn cần thêm thông tin chi tiết về một trong hai tài liệu này, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:24:48.308698",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.23934268951416016
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.2270057499408722
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.21902945637702942
+          },
+          {
+            "content": "Clone and Perform Inference with Hugging \nFace Text -to-Speech (TTS) Model  \n \n1. Objective  \n• Learn how to clone a pre -trained Text -to-Speech (TTS) model from Hugging Face.  \n• Perform inference t...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.18756189942359924
+          },
+          {
+            "content": "browsing.\"  \n]  \n  \n   \n  \ndef build_context(results, n_context=3):  \n    docs = results[\"documents\"][0]  \n    metas = results[\"metadatas\"][0]  \n    context_str = \"\"  \n    for doc, meta in zip(docs, m...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 0.16745133697986603
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 15
+      }
+    }
+  ],
+  "fc8282ed-b876-4df3-903a-11fe1ae807c3": [],
+  "35438faf-2215-40e0-89ee-687691974827": [],
+  "512597c6-7826-451e-a9d9-98c747fad873": [
+    {
+      "id": "db9063f1-0d9e-4ef9-9b7c-3606895d194e",
+      "session_id": "512597c6-7826-451e-a9d9-98c747fad873",
+      "user_id": "default_user",
+      "message": "liệt kê các tài liệu đang có",
+      "response": "Dựa trên thông tin từ tài liệu, có hai loại tài liệu đang có:\n\n1. **Thông tin về Trí tuệ nhân tạo (AI)**: Bao gồm định nghĩa, ứng dụng, các nhánh của AI như Machine Learning, Computer Vision, và Natural Language Processing, cũng như tiềm năng và thách thức của AI.\n\n2. **Hướng dẫn nấu món đậu rim cà chua**: Cung cấp công thức và các bước thực hiện món ăn này.\n\nNgoài ra, tài liệu cũng chứa một đoạn mã lập trình liên quan đến việc sử dụng mô hình TTS (Text-to-Speech) từ Hugging Face, nhưng không được coi là một tài liệu riêng biệt mà là một phần của hướng dẫn kỹ thuật.\n\nNếu bạn cần thông tin chi tiết hơn về một trong các tài liệu này, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:25:59.777435",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.28879809379577637
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2529233694076538
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.2477916181087494
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.20185720920562744
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.1879919171333313
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "95dad5ad-3825-4715-a4dd-159c92cbd26b",
+      "session_id": "512597c6-7826-451e-a9d9-98c747fad873",
+      "user_id": "default_user",
+      "message": "tài liệu trí tuệ nhân tạo có tên file là gì",
+      "response": "Dựa trên bối cảnh cuộc trò chuyện trước đó, tài liệu về trí tuệ nhân tạo không đề cập đến tên file cụ thể nào. Tuy nhiên, nội dung của tài liệu đã được thảo luận, bao gồm thông tin về trí tuệ nhân tạo, các nhánh của nó như Machine Learning, Computer Vision, và Natural Language Processing, cũng như tiềm năng và thách thức của AI. Nếu bạn cần thêm thông tin hoặc có câu hỏi khác, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:26:53.968303",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.4660188555717468
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.37055033445358276
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.2881980538368225
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.2321147620677948
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.22683170437812805
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "f165e8db-f858-428f-bfb5-b7d9764238c0",
+      "session_id": "512597c6-7826-451e-a9d9-98c747fad873",
+      "user_id": "default_user",
+      "message": "tóm tắt tài liệu đó",
+      "response": "Tài liệu cung cấp thông tin về trí tuệ nhân tạo (AI), một lĩnh vực công nghệ cho phép máy móc \"suy nghĩ\" và \"học hỏi\" như con người. AI có khả năng phân tích dữ liệu, nhận diện mẫu và tự cải thiện theo thời gian, xuất hiện trong nhiều ứng dụng như trợ lý ảo, hệ thống gợi ý, xe tự lái, và chẩn đoán y khoa.\n\nTài liệu cũng đề cập đến các nhánh chính của AI, bao gồm:\n\n- **Machine Learning (ML)**: Máy học từ dữ liệu và tự tìm ra quy luật.\n- **Computer Vision**: Giúp máy \"nhìn\" và nhận diện hình ảnh, vật thể.\n- **Natural Language Processing (NLP)**: Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại nhiều tiềm năng, từ tiết kiệm thời gian, tăng năng suất đến tạo ra sản phẩm và dịch vụ mới. Tuy nhiên, nó cũng đặt ra thách thức về quyền riêng tư, đạo đức và việc làm. Tương lai của AI phụ thuộc vào cách con người xây dựng và sử dụng nó một cách thông minh và có trách nhiệm.\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:27:27.647476",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.6068350076675415
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.5431166887283325
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.287955105304718
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.26750990748405457
+          },
+          {
+            "content": "Build a Laptop Consultant Chatbot Using \nAzure OpenAI  \n \n1. Objective  \n• Develop a chatbot that interacts with users to understand their laptop requirements.  \n• Provide tailored laptop recommendati...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 0.258377343416214
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "c30fc7a8-8f25-4760-8733-ddc752a7089a",
+      "session_id": "512597c6-7826-451e-a9d9-98c747fad873",
+      "user_id": "default_user",
+      "message": "liệt kê danh sách tài liệu",
+      "response": "Danh sách tài liệu có trong thông tin được cung cấp bao gồm:\n\n1. AI-info.txt\n2. Hướng dẫn nấu ăn.txt\n3. test_document.txt\n4. Assignment 09 - Build a Laptop Consultant Chatbot Using Azure OpenAI(2).pdf",
+      "timestamp": "2025-08-16T16:36:27.089442",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.29858940839767456
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2528955042362213
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.22343656420707703
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.2138640582561493
+          },
+          {
+            "content": "collection = chroma_client.create_collection(name=\"laptops\")  \n  \n# ---------  Add Sample Laptops ---------   \n  \nlaptops = [  \n  \n    {  \n        \"id\": \"1\",  \n        \"name\": \"Gaming Beast Pro\",  \n  ...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 0.2134731411933899
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "b8a2ffd1-1fed-4c32-b9df-287a992f0b1b",
+      "session_id": "512597c6-7826-451e-a9d9-98c747fad873",
+      "user_id": "default_user",
+      "message": "tài liệu AI có tên file là gì",
+      "response": "Tài liệu AI có tên file là \"AI-info.txt\".",
+      "timestamp": "2025-08-16T16:36:51.008514",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.4977642297744751
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.47394001483917236
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.3042430281639099
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.24665668606758118
+          },
+          {
+            "content": "# Step 7: Play the generated audio in Jupyter Notebook  \n  \nAudio(output.numpy(), rate=model.config.sampling_rate)  \n  \n# Optional: Save audio to file (requires soundfile)  \n  \n# import soundfile as s...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.22824633121490479
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "69e90d58-76c2-443d-a224-41ef760b32b3",
+      "session_id": "512597c6-7826-451e-a9d9-98c747fad873",
+      "user_id": "default_user",
+      "message": "tóm tắt tài liệu đó",
+      "response": "Tài liệu cung cấp thông tin về trí tuệ nhân tạo (AI) và các ứng dụng của nó. Dưới đây là tóm tắt nội dung chính:\n\n1. **Định nghĩa AI**: Trí tuệ nhân tạo (AI) là lĩnh vực công nghệ giúp máy móc \"biết suy nghĩ\" và \"học hỏi\" như con người, có khả năng phân tích dữ liệu, nhận diện mẫu và tự cải thiện theo thời gian.\n\n2. **Các nhánh của AI**:\n   - **Machine Learning (ML)**: Máy học từ dữ liệu và tự tìm ra quy luật.\n   - **Computer Vision**: Giúp máy \"nhìn\" và nhận diện hình ảnh, vật thể.\n   - **Natural Language Processing (NLP)**: Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\n3. **Tiềm năng và thách thức của AI**: AI mang lại tiềm năng to lớn trong việc tiết kiệm thời gian, tăng năng suất và tạo ra sản phẩm mới, nhưng cũng đặt ra thách thức về quyền riêng tư, đạo đức và việc làm.\n\n4. **Ứng dụng của AI**: AI hiện diện trong nhiều lĩnh vực như trợ lý ảo, hệ thống gợi ý, xe tự lái, chẩn đoán y khoa và robot sản xuất.\n\nNgoài ra, tài liệu còn có hướng dẫn cụ thể về cách sử dụng mô hình Text-to-Speech từ Hugging Face, nhưng không liên quan đến nội dung chính về AI. \n\nNếu cần thêm thông tin cụ thể hơn, vui lòng cho biết!",
+      "timestamp": "2025-08-16T16:37:47.727082",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.31479883193969727
+          },
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.3106195330619812
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.2788238227367401
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.2623558044433594
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.21872638165950775
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "511d83c6-804e-411c-b712-061d9b66ae8b",
+      "session_id": "512597c6-7826-451e-a9d9-98c747fad873",
+      "user_id": "default_user",
+      "message": "tóm tắt trong 2 câu thôi",
+      "response": "Trí tuệ nhân tạo (AI) là lĩnh vực công nghệ giúp máy móc \"biết suy nghĩ\" và \"học hỏi\" như con người, với nhiều nhánh như Machine Learning, Computer Vision và Natural Language Processing. AI mang lại tiềm năng lớn nhưng cũng đặt ra thách thức về quyền riêng tư, đạo đức và việc làm, do đó tương lai của AI phụ thuộc vào cách con người xây dựng và sử dụng nó.",
+      "timestamp": "2025-08-16T16:38:08.359704",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.3589395582675934
+          },
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.3332453966140747
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.32000014185905457
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.2131093293428421
+          },
+          {
+            "content": "Clone and Perform Inference with Hugging \nFace Text -to-Speech (TTS) Model  \n \n1. Objective  \n• Learn how to clone a pre -trained Text -to-Speech (TTS) model from Hugging Face.  \n• Perform inference t...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.1507345736026764
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    }
+  ]
+}

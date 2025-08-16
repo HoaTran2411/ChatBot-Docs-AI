@@ -1,0 +1,74 @@
+{
+  "5fdb88de-8dc4-49c4-bd05-307bd29e0e11": {
+    "id": "5fdb88de-8dc4-49c4-bd05-307bd29e0e11",
+    "user_id": "test_user_123",
+    "created_at": "2025-08-16T16:11:59.917197",
+    "updated_at": "2025-08-16T16:12:12.698180",
+    "title": "Test Session",
+    "message_count": 3,
+    "is_active": true
+  },
+  "4123c9ee-986c-48c3-a687-bcb7014b784c": {
+    "id": "4123c9ee-986c-48c3-a687-bcb7014b784c",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:12:40.328213",
+    "updated_at": "2025-08-16T16:13:22.547639",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "335d73d0-c589-4b9e-a7f9-0be622ba1dd4": {
+    "id": "335d73d0-c589-4b9e-a7f9-0be622ba1dd4",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:14:00.331462",
+    "updated_at": "2025-08-16T16:14:09.864233",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "4f4d23a6-6974-4054-9583-1d62126f2897": {
+    "id": "4f4d23a6-6974-4054-9583-1d62126f2897",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:24:32.439749",
+    "updated_at": "2025-08-16T16:24:32.439749",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "a4da9259-5507-4c1b-a8c3-ff4df9794db1": {
+    "id": "a4da9259-5507-4c1b-a8c3-ff4df9794db1",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:24:39.545302",
+    "updated_at": "2025-08-16T16:24:48.308698",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "fc8282ed-b876-4df3-903a-11fe1ae807c3": {
+    "id": "fc8282ed-b876-4df3-903a-11fe1ae807c3",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:25:30.129145",
+    "updated_at": "2025-08-16T16:25:30.129145",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "35438faf-2215-40e0-89ee-687691974827": {
+    "id": "35438faf-2215-40e0-89ee-687691974827",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:25:40.897397",
+    "updated_at": "2025-08-16T16:25:40.897397",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "512597c6-7826-451e-a9d9-98c747fad873": {
+    "id": "512597c6-7826-451e-a9d9-98c747fad873",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:25:44.618532",
+    "updated_at": "2025-08-16T16:38:08.359704",
+    "title": "New Chat Session",
+    "message_count": 7,
+    "is_active": true
+  }
+}
