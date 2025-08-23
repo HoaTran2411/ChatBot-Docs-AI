@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import { useChat } from '../contexts/ChatContext'
 
-const Sidebar = ({ isOpen, onToggle, currentPath }) => {
+const Sidebar = ({ isOpen, onToggle, currentPath, onViewDocument }) => {
   const navigate = useNavigate()
   const { clearChat, documents } = useChat()
 
@@ -22,6 +22,12 @@ const Sidebar = ({ isOpen, onToggle, currentPath }) => {
 
   const handleManageDocuments = () => {
     navigate('/documents')
+  }
+
+  const handleDocumentClick = (filename) => {
+    if (onViewDocument) {
+      onViewDocument(filename)
+    }
   }
 
   const isActive = (path) => {
@@ -96,10 +102,12 @@ const Sidebar = ({ isOpen, onToggle, currentPath }) => {
           {documents.slice(0, 5).map((doc) => (
             <button
               key={doc.filename}
+              onClick={() => handleDocumentClick(doc.filename)}
               className="w-full flex items-center space-x-3 px-3 py-2 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors text-sm"
+              title={`View ${doc.original_filename || doc.filename}`}
             >
               <FileText className="w-4 h-4" />
-              <span className="truncate">{doc.filename}</span>
+              <span className="truncate">{doc.original_filename || doc.filename}</span>
             </button>
           ))}
           {documents.length === 0 && (

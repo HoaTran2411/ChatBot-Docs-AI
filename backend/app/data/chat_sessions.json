@@ -70,5 +70,176 @@
     "title": "New Chat Session",
     "message_count": 7,
     "is_active": true
+  },
+  "1eaf452c-629f-48a9-871a-81ec160395cd": {
+    "id": "1eaf452c-629f-48a9-871a-81ec160395cd",
+    "user_id": "default_user",
+    "created_at": "2025-08-16T16:51:34.147698",
+    "updated_at": "2025-08-16T16:54:52.121543",
+    "title": "New Chat Session",
+    "message_count": 6,
+    "is_active": true
+  },
+  "7c6364ee-ba39-4085-9794-9cf0ef04bdbb": {
+    "id": "7c6364ee-ba39-4085-9794-9cf0ef04bdbb",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T22:46:05.570508",
+    "updated_at": "2025-08-22T22:46:15.799954",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "2a88108c-4647-45b7-aae4-6d74de51b3d2": {
+    "id": "2a88108c-4647-45b7-aae4-6d74de51b3d2",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T22:49:12.209740",
+    "updated_at": "2025-08-22T22:49:29.837622",
+    "title": "New Chat Session",
+    "message_count": 2,
+    "is_active": true
+  },
+  "b6d6d6b8-6ec3-4a57-baac-f11d463f4a9b": {
+    "id": "b6d6d6b8-6ec3-4a57-baac-f11d463f4a9b",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:21:02.533518",
+    "updated_at": "2025-08-22T23:21:12.182059",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "fac59232-cdd6-4ddf-b725-f01d01c18654": {
+    "id": "fac59232-cdd6-4ddf-b725-f01d01c18654",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:26:12.680532",
+    "updated_at": "2025-08-22T23:28:00.654850",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "29fef1fe-31a2-4da7-be99-676239faf1bc": {
+    "id": "29fef1fe-31a2-4da7-be99-676239faf1bc",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:30:36.279521",
+    "updated_at": "2025-08-22T23:30:36.279521",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "ed3002b0-1b1a-476e-8044-90980da73220": {
+    "id": "ed3002b0-1b1a-476e-8044-90980da73220",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:30:40.559736",
+    "updated_at": "2025-08-22T23:30:54.374149",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "e3e6e41a-3858-492a-b739-8db60e905bd1": {
+    "id": "e3e6e41a-3858-492a-b739-8db60e905bd1",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:33:36.910850",
+    "updated_at": "2025-08-22T23:38:17.301585",
+    "title": "New Chat Session",
+    "message_count": 3,
+    "is_active": true
+  },
+  "ed15c412-782d-4ae4-84b8-47ea256352e6": {
+    "id": "ed15c412-782d-4ae4-84b8-47ea256352e6",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:38:51.654322",
+    "updated_at": "2025-08-22T23:38:51.654322",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "68939104-5005-4e09-b600-70e2ceb556e9": {
+    "id": "68939104-5005-4e09-b600-70e2ceb556e9",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:38:52.381428",
+    "updated_at": "2025-08-22T23:39:00.576237",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "fb4eb7a2-464a-47bd-81ad-eb75e8897931": {
+    "id": "fb4eb7a2-464a-47bd-81ad-eb75e8897931",
+    "user_id": "default_user",
+    "created_at": "2025-08-22T23:41:46.279366",
+    "updated_at": "2025-08-22T23:44:23.351251",
+    "title": "New Chat Session",
+    "message_count": 4,
+    "is_active": true
+  },
+  "346fcbf5-8b95-40dd-a464-51d4aebc759e": {
+    "id": "346fcbf5-8b95-40dd-a464-51d4aebc759e",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T00:03:44.762586",
+    "updated_at": "2025-08-23T00:03:44.762586",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "999afcbe-26b7-4c7f-bf0b-f507d93d1444": {
+    "id": "999afcbe-26b7-4c7f-bf0b-f507d93d1444",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T00:03:46.600024",
+    "updated_at": "2025-08-23T00:04:42.167531",
+    "title": "New Chat Session",
+    "message_count": 4,
+    "is_active": true
+  },
+  "3a0b6ea7-465d-48fe-a964-3ffb4767b2d9": {
+    "id": "3a0b6ea7-465d-48fe-a964-3ffb4767b2d9",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T09:10:57.111361",
+    "updated_at": "2025-08-23T09:11:41.256907",
+    "title": "New Chat Session",
+    "message_count": 3,
+    "is_active": true
+  },
+  "360eca05-b2f6-4c07-be27-f7940ac4ad12": {
+    "id": "360eca05-b2f6-4c07-be27-f7940ac4ad12",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T09:13:48.322469",
+    "updated_at": "2025-08-23T09:13:48.322469",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "a6cf4e50-7bab-4874-9910-608959f324d2": {
+    "id": "a6cf4e50-7bab-4874-9910-608959f324d2",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T09:13:49.079646",
+    "updated_at": "2025-08-23T09:13:49.079646",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "34829db5-1278-45cb-b309-cdb7cfae7339": {
+    "id": "34829db5-1278-45cb-b309-cdb7cfae7339",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T09:14:02.403943",
+    "updated_at": "2025-08-23T09:14:08.857621",
+    "title": "New Chat Session",
+    "message_count": 1,
+    "is_active": true
+  },
+  "60f299c7-e793-412c-af54-d158a20471df": {
+    "id": "60f299c7-e793-412c-af54-d158a20471df",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T09:14:21.502733",
+    "updated_at": "2025-08-23T09:14:21.502733",
+    "title": "New Chat Session",
+    "message_count": 0,
+    "is_active": true
+  },
+  "01d403e1-c398-4504-987d-a5c568dd5de2": {
+    "id": "01d403e1-c398-4504-987d-a5c568dd5de2",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T09:14:26.182806",
+    "updated_at": "2025-08-23T09:14:54.957534",
+    "title": "New Chat Session",
+    "message_count": 3,
+    "is_active": true
   }
 }

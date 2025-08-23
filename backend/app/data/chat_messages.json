@@ -431,5 +431,1007 @@
         "total_chunks": 17
       }
     }
+  ],
+  "1eaf452c-629f-48a9-871a-81ec160395cd": [
+    {
+      "id": "b25f7efd-d206-4b3b-88dd-759ae036ebb7",
+      "session_id": "1eaf452c-629f-48a9-871a-81ec160395cd",
+      "user_id": "default_user",
+      "message": "liệt kê tài liệu",
+      "response": "Các tài liệu có trong tài liệu hiện tại bao gồm:\n\n1. AI-info.txt\n2. test_document.txt\n3. Assignment 07 - Clone and Perform Inference with Hugging Face Text-to-Speech Model(2).pdf\n4. Hướng dẫn nấu ăn.txt",
+      "timestamp": "2025-08-16T16:53:34.663313",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2892197370529175
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2364417165517807
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.22626614570617676
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.20851083099842072
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.19564196467399597
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "bf3d4851-6ea4-4d25-bbf4-0a949f166be8",
+      "session_id": "1eaf452c-629f-48a9-871a-81ec160395cd",
+      "user_id": "default_user",
+      "message": "tóm tắt văn bản test",
+      "response": "Văn bản \"test_document.txt\" chỉ đơn giản là một tài liệu thử nghiệm cho việc tải lên. Không có thông tin chi tiết hay nội dung cụ thể nào khác được cung cấp trong tài liệu này.",
+      "timestamp": "2025-08-16T16:53:44.762136",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.38733410835266113
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.30888766050338745
+          },
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.27246594429016113
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.2585673928260803
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.20764976739883423
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "389921fa-2e18-4bda-ba36-4ce3a8b2eaa8",
+      "session_id": "1eaf452c-629f-48a9-871a-81ec160395cd",
+      "user_id": "default_user",
+      "message": "tài liệu này có nguồn tham khảo không",
+      "response": "Không tìm thấy thông tin này trong tài liệu.",
+      "timestamp": "2025-08-16T16:53:59.995336",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.30313247442245483
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2661078870296478
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.2285015881061554
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.2164241075515747
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.213924378156662
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "e4c9f2a4-b909-4a41-a277-0fdd95e86f65",
+      "session_id": "1eaf452c-629f-48a9-871a-81ec160395cd",
+      "user_id": "default_user",
+      "message": "viết hết thông tin tài liệu đấy ra",
+      "response": "Tài liệu bao gồm các file sau:\n\n1. AI-info.txt\n2. Hướng dẫn nấu ăn.txt\n3. Assignment 07 - Clone and Perform Inference with Hugging Face Text-to-Speech Model(2).pdf\n4. test_document.txt\n\nNếu bạn cần thông tin cụ thể từ một trong các file này, hãy cho tôi biết!",
+      "timestamp": "2025-08-16T16:54:19.653679",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.3321632444858551
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.31947287917137146
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.299318790435791
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.2728066146373749
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.2333115190267563
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "b8baeef4-5d1d-46f5-b451-f4fb0fec20ca",
+      "session_id": "1eaf452c-629f-48a9-871a-81ec160395cd",
+      "user_id": "default_user",
+      "message": "tài liệu assignment 07 có tên file là gì",
+      "response": "Tên file của tài liệu assignment 07 là \"Assignment 07 - Clone and Perform Inference with Hugging Face Text-to-Speech Model(2).pdf\".",
+      "timestamp": "2025-08-16T16:54:42.884679",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 0.30128026008605957
+          },
+          {
+            "content": "# Step 7: Play the generated audio in Jupyter Notebook  \n  \nAudio(output.numpy(), rate=model.config.sampling_rate)  \n  \n# Optional: Save audio to file (requires soundfile)  \n  \n# import soundfile as s...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.29507869482040405
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2619982957839966
+          },
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2616141438484192
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.22150254249572754
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    },
+    {
+      "id": "76d6b0b8-8bbd-4daa-9c2f-ff3dcbf20448",
+      "session_id": "1eaf452c-629f-48a9-871a-81ec160395cd",
+      "user_id": "default_user",
+      "message": "tóm tắt",
+      "response": "Tài liệu cung cấp thông tin về ba lĩnh vực chính trong trí tuệ nhân tạo (AI): \n\n1. **Computer Vision**: Giúp máy \"nhìn\" và nhận diện hình ảnh, vật thể.\n2. **Natural Language Processing (NLP)**: Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n3. **Machine Learning (ML)**: Máy học từ dữ liệu và tự tìm ra quy luật.\n\nAI có tiềm năng lớn trong việc tiết kiệm thời gian, tăng năng suất và tạo ra sản phẩm mới, nhưng cũng đặt ra thách thức về quyền riêng tư, đạo đức và việc làm. Tương lai của AI phụ thuộc vào cách con người xây dựng và sử dụng nó một cách thông minh và có trách nhiệm.\n\nNgoài ra, tài liệu cũng cung cấp hướng dẫn nấu món đậu rim cà chua và một bài tập về việc sử dụng mô hình Text-to-Speech từ Hugging Face. \n\nCác file trong tài liệu bao gồm:\n1. AI-info.txt\n2. Hướng dẫn nấu ăn.txt\n3. Assignment 07 - Clone and Perform Inference with Hugging Face Text-to-Speech Model(2).pdf",
+      "timestamp": "2025-08-16T16:54:52.121543",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.25218725204467773
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 0.25057452917099
+          },
+          {
+            "content": "# pip install transformers torch IPython  \n  \n# Step 2: Import required libraries  \n  \nfrom transformers import VitsModel, AutoTokenizer  \nimport torch  \nfrom IPython.display import Audio  \n  \n# Step ...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.21048212051391602
+          },
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 0.2075236588716507
+          },
+          {
+            "content": "Clone and Perform Inference with Hugging \nFace Text -to-Speech (TTS) Model  \n \n1. Objective  \n• Learn how to clone a pre -trained Text -to-Speech (TTS) model from Hugging Face.  \n• Perform inference t...",
+            "filename": "e66c11ae6ca44a2c8cd672d2accb356d.pdf",
+            "score": 0.1473618745803833
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 17
+      }
+    }
+  ],
+  "7c6364ee-ba39-4085-9794-9cf0ef04bdbb": [
+    {
+      "id": "2249463b-beb5-4f6a-8000-2f2f1b7a561d",
+      "session_id": "7c6364ee-ba39-4085-9794-9cf0ef04bdbb",
+      "user_id": "default_user",
+      "message": "hiện tại có tài liệu nào",
+      "response": "Dựa trên thông tin tìm được, đây là những điểm chính:\n\n\n\nDanh sách file có trong hệ thống:\n- Assignment 09 - Build a Laptop Consultant Chatbot Using Azure OpenAI(2).pdf\n\n\n[File: Assignment 09 - Build a Laptop Consultant Chatbot Using Azure OpenAI(2).pdf]\nAZURE_OPENAI_LLM_ENDPOINT = os.getenv(\"AZURE_OPENAI_LLM_ENDPOINT\")  \nAZURE_OPENAI_LLM_MODEL = os.getenv(\"AZURE_OPENAI_LLM_MODEL\")  \n  \n# ---- CLIENTS ----  \n  \nembedding_client = AzureOpenAI(  \n    api_key=AZURE_OPENAI_EMBEDDING_API_KEY,  \n    azure_endpoint=AZURE_OPENAI_EMBEDDING_ENDPOINT,  \n    ap...",
+      "timestamp": "2025-08-22T22:46:15.799954",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "AZURE_OPENAI_LLM_ENDPOINT = os.getenv(\"AZURE_OPENAI_LLM_ENDPOINT\")  \nAZURE_OPENAI_LLM_MODEL = os.getenv(\"AZURE_OPENAI_LLM_MODEL\")  \n  \n# ---- CLIENTS ----  \n  \nembedding_client = AzureOpenAI(  \n    ap...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 0.20867179334163666
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 17
+      }
+    }
+  ],
+  "2a88108c-4647-45b7-aae4-6d74de51b3d2": [
+    {
+      "id": "8f5371b0-b321-40ca-8839-a23a4286813d",
+      "session_id": "2a88108c-4647-45b7-aae4-6d74de51b3d2",
+      "user_id": "default_user",
+      "message": "Tóm tắt tài liệu",
+      "response": "Dựa trên thông tin tìm được, đây là những điểm chính:\n\n[File: Hướng dẫn nấu ăn.txt]\nHướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ cắt miếng vừa ăn, chiên vàng đều các mặt rồi gắp ra để ráo dầu. Cà chua rửa sạch, thái múi cau; hành khô bóc vỏ, băm nhỏ. Bắc chảo lên bếp, phi thơm hành với chút dầu, cho cà chua vào đảo đến khi mềm, thêm một ít nước để tạo sốt. Nêm nước mắm, đường cho vị chua ngọt vừa ...",
+      "timestamp": "2025-08-22T22:49:18.490546",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 382.83160400390625
+          },
+          {
+            "content": "collection = chroma_client.create_collection(name=\"laptops\")  \n  \n# ---------  Add Sample Laptops ---------   \n  \nlaptops = [  \n  \n    {  \n        \"id\": \"1\",  \n        \"name\": \"Gaming Beast Pro\",  \n  ...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 379.64556884765625
+          },
+          {
+            "content": "Build a Laptop Consultant Chatbot Using \nAzure OpenAI  \n \n1. Objective  \n• Develop a chatbot that interacts with users to understand their laptop requirements.  \n• Provide tailored laptop recommendati...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 379.6295471191406
+          },
+          {
+            "content": "browsing.\"  \n]  \n  \n   \n  \ndef build_context(results, n_context=3):  \n    docs = results[\"documents\"][0]  \n    metas = results[\"metadatas\"][0]  \n    context_str = \"\"  \n    for doc, meta in zip(docs, m...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 379.600830078125
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 378.8450927734375
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 13
+      }
+    },
+    {
+      "id": "a5dd10de-5b61-43d1-9b1a-2f98a80a8505",
+      "session_id": "2a88108c-4647-45b7-aae4-6d74de51b3d2",
+      "user_id": "default_user",
+      "message": "hiện đang có những tài liệu nào",
+      "response": "Dựa trên thông tin tìm được, đây là những điểm chính:\n\n\n\nDanh sách file có trong hệ thống:\n- Assignment 09 - Build a Laptop Consultant Chatbot Using Azure OpenAI(2).pdf\n- Hướng dẫn nấu ăn.txt\n- test_document.txt\n\n\n[File: Assignment 09 - Build a Laptop Consultant Chatbot Using Azure OpenAI(2).pdf]\ncollection = chroma_client.create_collection(name=\"laptops\")  \n  \n# ---------  Add Sample Laptops ---------   \n  \nlaptops = [  \n  \n    {  \n        \"id\": \"1\",  \n        \"name\": \"Gaming Beast Pro\",  \n        \"description\": \"A high -end gaming laptop with RTX ...",
+      "timestamp": "2025-08-22T22:49:29.837622",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "collection = chroma_client.create_collection(name=\"laptops\")  \n  \n# ---------  Add Sample Laptops ---------   \n  \nlaptops = [  \n  \n    {  \n        \"id\": \"1\",  \n        \"name\": \"Gaming Beast Pro\",  \n  ...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 400.5235595703125
+          },
+          {
+            "content": "browsing.\"  \n]  \n  \n   \n  \ndef build_context(results, n_context=3):  \n    docs = results[\"documents\"][0]  \n    metas = results[\"metadatas\"][0]  \n    context_str = \"\"  \n    for doc, meta in zip(docs, m...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 394.44085693359375
+          },
+          {
+            "content": "Hướng dẫn nấu món đậu rim cà chua\n\nĐể làm món đậu rim cà chua thơm ngon, trước hết bạn chuẩn bị khoảng 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và chút tiêu xay. Đậu phụ ...",
+            "filename": "67b7e8841589455aae8dbac3eca6ca7d.txt",
+            "score": 390.980224609375
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 390.26995849609375
+          },
+          {
+            "content": "# Step 3: Get recommendation from LLM  \n    llm_output = ask_llm(context, user_input)  \n    print(\"\\nLLM Recommendation: \\n\")  \n    print(llm_output)  \n    print(\"=\"*60 + \" \\n\")  \n \n \n7. Final Submiss...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 389.675537109375
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 13
+      }
+    }
+  ],
+  "b6d6d6b8-6ec3-4a57-baac-f11d463f4a9b": [
+    {
+      "id": "0df180b7-8157-424d-ab3a-9dd970753fa2",
+      "session_id": "b6d6d6b8-6ec3-4a57-baac-f11d463f4a9b",
+      "user_id": "default_user",
+      "message": "liệt kê các tài liệu đang có",
+      "response": "Dựa trên thông tin tìm được, đây là những điểm chính:\n\n[File: Assignment 09 - Build a Laptop Consultant Chatbot Using Azure OpenAI(2).pdf]\nreliable battery. Ideal for students and general use.\",  \n        \"tags\": \"student, budget, general\"  \n    },  \n  \n]  \n  \n   \n  \n# ---- ADD LAPTOPS TO CHROMADB ----  \n  \nfor laptop in laptops:  \n    embedding = get_embedding(laptop[\"description\"])  \n    collection.add(  \n        embeddings=[embedding],  \n        documents=[laptop[\"description\"]],  \n        ids=[laptop[\"id\"]],  \n        metadatas=[{  \n            ...",
+      "timestamp": "2025-08-22T23:21:12.182059",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "reliable battery. Ideal for students and general use.\",  \n        \"tags\": \"student, budget, general\"  \n    },  \n  \n]  \n  \n   \n  \n# ---- ADD LAPTOPS TO CHROMADB ----  \n  \nfor laptop in laptops:  \n    e...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 390.80517578125
+          },
+          {
+            "content": "# Step 3: Get recommendation from LLM  \n    llm_output = ask_llm(context, user_input)  \n    print(\"\\nLLM Recommendation: \\n\")  \n    print(llm_output)  \n    print(\"=\"*60 + \" \\n\")  \n \n \n7. Final Submiss...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 387.670654296875
+          },
+          {
+            "content": "collection = chroma_client.create_collection(name=\"laptops\")  \n  \n# ---------  Add Sample Laptops ---------   \n  \nlaptops = [  \n  \n    {  \n        \"id\": \"1\",  \n        \"name\": \"Gaming Beast Pro\",  \n  ...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 382.70269775390625
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 382.21575927734375
+          },
+          {
+            "content": "Trí tuệ nhân tạo (AI) – Cỗ máy học hỏi như con người\n\nTrí tuệ nhân tạo (Artificial Intelligence – AI) là lĩnh vực công nghệ giúp máy móc “biết suy nghĩ” và “học hỏi” như con người. Thay vì chỉ làm the...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 380.0615234375
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 12
+      }
+    }
+  ],
+  "fac59232-cdd6-4ddf-b725-f01d01c18654": [
+    {
+      "id": "0a69bc5b-afb4-48bb-b67c-f03fb0064634",
+      "session_id": "fac59232-cdd6-4ddf-b725-f01d01c18654",
+      "user_id": "default_user",
+      "message": "Tóm tắt tài liệu",
+      "response": "Dựa trên thông tin tìm được, đây là những điểm chính:\n\n[File: Assignment 09 - Build a Laptop Consultant Chatbot Using Azure OpenAI(2).pdf]\n# Step 3: Get recommendation from LLM  \n    llm_output = ask_llm(context, user_input)  \n    print(\"\\nLLM Recommendation: \\n\")  \n    print(llm_output)  \n    print(\"=\"*60 + \" \\n\")  \n \n \n7. Final Submission Checklist  \n• Submit your  Python script with:  \no Environment variable setup (with placeholders for API keys and endpoint).  \no Complete chatbot code as shown above.  \no Automatic input by looping through the mo...",
+      "timestamp": "2025-08-22T23:28:00.654850",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "# Step 3: Get recommendation from LLM  \n    llm_output = ask_llm(context, user_input)  \n    print(\"\\nLLM Recommendation: \\n\")  \n    print(llm_output)  \n    print(\"=\"*60 + \" \\n\")  \n \n \n7. Final Submiss...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 390.7384033203125
+          },
+          {
+            "content": "collection = chroma_client.create_collection(name=\"laptops\")  \n  \n# ---------  Add Sample Laptops ---------   \n  \nlaptops = [  \n  \n    {  \n        \"id\": \"1\",  \n        \"name\": \"Gaming Beast Pro\",  \n  ...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 384.1925354003906
+          },
+          {
+            "content": "reliable battery. Ideal for students and general use.\",  \n        \"tags\": \"student, budget, general\"  \n    },  \n  \n]  \n  \n   \n  \n# ---- ADD LAPTOPS TO CHROMADB ----  \n  \nfor laptop in laptops:  \n    e...",
+            "filename": "e06dd58020cc4a66bd869ddaca6cbe63.pdf",
+            "score": 380.4878845214844
+          },
+          {
+            "content": "Computer Vision: Giúp máy “nhìn” và nhận diện hình ảnh, vật thể.\n\nNatural Language Processing (NLP): Giúp máy hiểu và giao tiếp bằng ngôn ngữ tự nhiên.\n\nAI mang lại tiềm năng to lớn, từ tiết kiệm thời...",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 378.8116760253906
+          },
+          {
+            "content": "This is a test document for upload testing....",
+            "filename": "test_saved.txt",
+            "score": 378.535400390625
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 12
+      }
+    }
+  ],
+  "29fef1fe-31a2-4da7-be99-676239faf1bc": [],
+  "ed3002b0-1b1a-476e-8044-90980da73220": [
+    {
+      "id": "265491a8-3c17-4db2-80a9-669c43a8b5b2",
+      "session_id": "ed3002b0-1b1a-476e-8044-90980da73220",
+      "user_id": "default_user",
+      "message": "liệt kê những tài liệu hiện có",
+      "response": "Dựa trên thông tin tìm được, đây là những điểm chính:\n\n[File: truyen-kieu.pdf]\nXót\tngười\tmệnh\tbạc,\tắt\tlòng\tchẳng\tquên.\nMất\tngười\tcòn\tchút\tcủa\ttin,\nPhím\tđàn\tvới\tmảnh\thương\tnguyền\tngày\txưa.\t(740)\nMai\tsao\tdầu\tcó\tbao\tgiờ.\nĐốt\tlò\thương\tấy,\tso\ttơ\tphím\tnày.\nTrông\tra\tngọn\tcỏ\tlá\tcây,\nThấy\thiu\thiu\tgió\tthì\thay\tchị\tvề.\nHồn\tcòn\tmang\tnặng\tlời\tthề,\t(745)\nNát\tthân\tbồ\tliễu,\tđền\tnghì\ttrúc\tmai;\nDạ\tđài\tcách\tmặt\tkhuất\tlời,\nRẩy\txin\tchén\tnước\tcho\tngười\tthác\toan.\nBây\tgiờ\ttrâm\tgẫy\tbình\ttan,\nKể\tlàm\tsao\txiết\tmuôn\tvàn\tái\tân.\t(750)\nTrăm\tnghìn\tgửi\tlại\ttình\tquân,\nTơ\tduyên\tngắn\tng...",
+      "timestamp": "2025-08-22T23:30:54.374149",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Xót\tngười\tmệnh\tbạc,\tắt\tlòng\tchẳng\tquên.\nMất\tngười\tcòn\tchút\tcủa\ttin,\nPhím\tđàn\tvới\tmảnh\thương\tnguyền\tngày\txưa.\t(740)\nMai\tsao\tdầu\tcó\tbao\tgiờ.\nĐốt\tlò\thương\tấy,\tso\ttơ\tphím\tnày.\nTrông\tra\tngọn\tcỏ\tlá\tcây,\nThấ...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 403.49853515625
+          },
+          {
+            "content": "Giao,\tđời\tĐường,\tcó\tngười\tyêu\tbị\tngười\tta\tbắt\tbán\tcho\tquan\tLiên\tsuý.\tChàng\tbuồn\trầu\tlàm\tbài\tthơ,\ttrong\tcó\ncâu:\tHầu\tmôn\tnhất\tnhập\tthâm\ttự\thải,\ttòng\tthử\tTiêu\tlàng\tthị\tlộ\tthân\t(Cửa\thầu\tvào\trồi\tthấy\tsâu\tn...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 401.10797119140625
+          },
+          {
+            "content": "Nghĩ\tcon\tvắng\tvẻ\tthương\tngười\tnết\tna.\nDi\thài\tnhặt\tgói\tvề\tnhà,\nNào\tlà\tkhâm\tliệm\tnào\tlà\ttang\ttrai.\nLễ\tthường\tđã\tđủ\tmột\thai,\nLục\ttrình\tchàng\tcũng\tđến\tnơi\tbấy\tgiờ.\t(1670)\nBước\tvào\tchốn\tcũ\tlầu\tthơ,\nTro\ttha...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 400.72027587890625
+          },
+          {
+            "content": "Nàng\trằng:\tTrời\tthẳm\tđất\tdày!\nThân\tnày\tđã\tbỏ\tnhững\tngày\tra\tđi.\t(980)\nThôi\tthì\tthôi\tcó\ttiếc\tgì!\nSẵn\tdao\ttay\táo\ttức\tthì\tgiở\tra.\nSợ\tgan\tnát\tngọc\tliều\thoa!\nMụ\tcòn\ttrông\tmặt\tnàng\tđà\tquá\ttay.\nThương\tôi\ttài\t...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 400.3326416015625
+          },
+          {
+            "content": "Mới\tdằn\tcơn\tvựng,\tchưa\tphai\tgiọt\thồng.\nHỏi:\tSao\tra\tsự\tlạ\tlùng?\nKiều\tcàng\tnức\tnở\tmở\tkhông\tra\tlời.\nNỗi\tnàng\tVân\tmới\trỉ\ttai,\t(765)\nChiếc\tthoa\tnày\tvới\ttờ\tbồi\tở\tđây...\nNày\tcha\tlàm\tlỗi\tduyên\tmày,\nThôi\tthì\tn...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 399.56219482421875
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 302
+      }
+    }
+  ],
+  "e3e6e41a-3858-492a-b739-8db60e905bd1": [
+    {
+      "id": "dd17567a-ad7b-4e81-a703-3ab027c78c2f",
+      "session_id": "e3e6e41a-3858-492a-b739-8db60e905bd1",
+      "user_id": "default_user",
+      "message": "liệt kê những tài liệu hiện có",
+      "response": "\n\n📚 **Danh sách tài liệu hiện có trong hệ thống (4 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n4. **truyen-kieu.pdf**\n   - Loại file: PDF\n   - Chunks trong RAG: 298\n\n",
+      "timestamp": "2025-08-22T23:33:48.915688",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Ngày\tpho\tthủ\ttự,\tđêm\tnồi\ttâm\thương.\t(1930)\nCho\thay\tgiọt\tnước\tcành\tdương,\nLửa\tlòng\ttưới\ttắt\tmọi\tđường\ttrần\tduyên.\nNâu\tsồng\ttừ\ttrở\tmàu\tthiền,\nSân\tthu\ttrăng\tđã\tvài\tphen\tđứng\tđầu,\nCửa\tthiền,\tthen\tnhặt,\tlư...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 395.82647705078125
+          },
+          {
+            "content": "xanh,\tnên\tgọi\tlà\tthanh\tsử.\n9.\tGia-tĩnh:\tNiên\thiệu\tvua\tThế\tTông,\tnhà\tMinh\t(1522-1566).\n10.\tHai\tkinh:\tTức\tBắc\tKinh\tvà\tNam\tKinh\t(Trung\tQuốc).\n11.\tViên\tngoại:\tMột\tchức\tquan\tgiữ\tviệc\tsổ\tsách\ttại\tcác\tbộ,\tđặ...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 395.5859680175781
+          },
+          {
+            "content": "Nghiến\trăng\tbẻ\tmột\tchữ\tđồng\tlàm\thai.\nThẹn\tmình\tđá\tnát\tvàng\tphai,\t(1955)\nTrăm\tthân\tdễ\tchuộc\tmột\tlời\tđược\tsao?\nNàng\trằng:\tChiếc\tbách\tsóng\tđào,\nNổi\tchìm\tcũng\tmặc\tlúc\tnào\trủi\tmay!\nChút\tthân\tquằn\tquại\tvũng...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 394.8370666503906
+          },
+          {
+            "content": "2273:\tCân:\tKhǎn\t(mũ);\tđai:\tCái\tđai\tvòng\tquanh\táo\tlễ.\tCâu\tnày\tý\tnói\tTừ\tHải\tlúc\tnày\tǎn\tmặc\tkhông\tphải\tnhư\tlần\ngặp\tKiều\tkhi\tcòn\thàn\tvi,\tmà\tđã\tǎn\tmặc\ttheo\tcung\tcách\tđế\tvương.\n2275.\tCá\tnước\tduyên\tưa:\tDo\tcâ...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 394.0587158203125
+          },
+          {
+            "content": "1571.\tTẩy\ttrần:\tRửa\tbụi.\tTục\txưa,\tkhi\tcó\tngười\tđi\txa\tvề\tthì\tđặt\ttiệc\t\"tẩy\ttrần\",\tý\tnói\trửa\tsạch\tbụi\tbặm\ttrong\tlúc\nđi\tđường.\n1578.\tKhảo:\tTra\tkhảo.\n1580.\tRút\tdây\tđộng\trừng:\tTục\tngữ,\tý\tnói\trút\tmột\tsợi\tdâ...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 392.3111572265625
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "931e65a6-c135-4316-bc4f-bcb5403a3107",
+      "session_id": "e3e6e41a-3858-492a-b739-8db60e905bd1",
+      "user_id": "default_user",
+      "message": "tóm tắt truyện kiều trong 2 câu",
+      "response": "Dựa trên thông tin tìm được từ tài liệu dự án, đây là những điểm chính:\n\n[File: truyen-kieu.pdf]\nGiao,\tđời\tĐường,\tcó\tngười\tyêu\tbị\tngười\tta\tbắt\tbán\tcho\tquan\tLiên\tsuý.\tChàng\tbuồn\trầu\tlàm\tbài\tthơ,\ttrong\tcó\ncâu:\tHầu\tmôn\tnhất\tnhập\tthâm\ttự\thải,\ttòng\tthử\tTiêu\tlàng\tthị\tlộ\tthân\t(Cửa\thầu\tvào\trồi\tthấy\tsâu\tnhư\tbiển,\ttừ\tđấy\nchàng\tTiêu\tlà\tngười\tkhách\tqua\tđường).\tCâu\tnày\tý\tnói:\tNỡ\tnào\tlại\thững\thờ\tkhông\tnhận\tngười\tyêu\tcũ\thay\tsao.\n3140:\tCâu\tnày\tý\tnói:\tKim\tTrọng,\tThuý\tKiều\tcùng\tnhau\tkể\tlể\tnhững\tchuyện\tbuồn,\tchuyện\tvui\tmãi\tcho\tđến\tkhi\nđêm\tđã\tkhuya,\ttrăng\tđã\tcao.\n3148:\tXướng\ttuỳ:\tDo\tcâu...",
+      "timestamp": "2025-08-22T23:34:15.445847",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Giao,\tđời\tĐường,\tcó\tngười\tyêu\tbị\tngười\tta\tbắt\tbán\tcho\tquan\tLiên\tsuý.\tChàng\tbuồn\trầu\tlàm\tbài\tthơ,\ttrong\tcó\ncâu:\tHầu\tmôn\tnhất\tnhập\tthâm\ttự\thải,\ttòng\tthử\tTiêu\tlàng\tthị\tlộ\tthân\t(Cửa\thầu\tvào\trồi\tthấy\tsâu\tn...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 409.3572692871094
+          },
+          {
+            "content": "Nàng\trằng:\tTrời\tthẳm\tđất\tdày!\nThân\tnày\tđã\tbỏ\tnhững\tngày\tra\tđi.\t(980)\nThôi\tthì\tthôi\tcó\ttiếc\tgì!\nSẵn\tdao\ttay\táo\ttức\tthì\tgiở\tra.\nSợ\tgan\tnát\tngọc\tliều\thoa!\nMụ\tcòn\ttrông\tmặt\tnàng\tđà\tquá\ttay.\nThương\tôi\ttài\t...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 408.1046142578125
+          },
+          {
+            "content": "Ngày\tpho\tthủ\ttự,\tđêm\tnồi\ttâm\thương.\t(1930)\nCho\thay\tgiọt\tnước\tcành\tdương,\nLửa\tlòng\ttưới\ttắt\tmọi\tđường\ttrần\tduyên.\nNâu\tsồng\ttừ\ttrở\tmàu\tthiền,\nSân\tthu\ttrăng\tđã\tvài\tphen\tđứng\tđầu,\nCửa\tthiền,\tthen\tnhặt,\tlư...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 405.1541748046875
+          },
+          {
+            "content": "2382.\tHại\tnhân,\tnhân\thại:\tLàm\tngười\tthì\tsẽ\tbị\tngười\tlàm\thại.\n2387.\tNội\tđao:\tQuân\tđao\tphủ,\tchuyên\tviệc\tchém\tngười.\n2395.\tPháp\ttrường:\tChỗ\tđể\thành\thình\tngười\tcó\ttội.\n2396.\tThanh\tthiên\tbạch\tnhật:\tTrời\txa...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 404.8304138183594
+          },
+          {
+            "content": "Râu\thùm,\thàm\tén,\tmày\tngài,\nVai\tnăm\ttấc\trộng,\tthân\tmười\tthước\tcao.\nĐường\tđường\tmột\tđấng\tanh\thào,\nCôn\tquyền\thơn\tsức\tlược\tthao\tgồm\ttài.\t(2170)\nĐội\ttrời\tđạp\tđất\tở\tđời,\nHọ\tTừ\ttên\tHải,\tvốn\tngười\tViệt\tđông.\n...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 403.4229736328125
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "91e9189d-9665-44f5-8ff9-138198518d2f",
+      "session_id": "e3e6e41a-3858-492a-b739-8db60e905bd1",
+      "user_id": "default_user",
+      "message": "tóm tắt tài liệu truyện kiều trong 5 câu",
+      "response": "Tóm tắt af919b18ddd84e1b96caf4dd2a2733c3.pdf:\n\nTruyện\tKiều\nTác\tgiả:\tNguyễn\tDu\nEdit\tepub:\tMimoBile\tTeam\t\nEbook\tmiễn\tphí\ttại\t:\t\nwww.Sachvui.Com\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nTrăm\tnăm\ttrong\tcõi\tngười\tta,\t(1)\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nLạ\tgì\tbỉ\tsắc\ttư\tphong,\t(5)\nTrời\txanh\t...",
+      "timestamp": "2025-08-22T23:38:17.301585",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 302
+      }
+    }
+  ],
+  "ed15c412-782d-4ae4-84b8-47ea256352e6": [],
+  "68939104-5005-4e09-b600-70e2ceb556e9": [
+    {
+      "id": "cfff3719-5331-4efe-bfc5-d55b89f4bea9",
+      "session_id": "68939104-5005-4e09-b600-70e2ceb556e9",
+      "user_id": "default_user",
+      "message": "tóm tắt tài liệu truyện kiều",
+      "response": "Tóm tắt af919b18ddd84e1b96caf4dd2a2733c3.pdf:\n\nTruyện\tKiều\nTác\tgiả:\tNguyễn\tDu\nEdit\tepub:\tMimoBile\tTeam\t\nEbook\tmiễn\tphí\ttại\t:\t\nwww.Sachvui.Com\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nTrăm\tnăm\ttrong\tcõi\tngười\tta,\t(1)\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nLạ\tgì\tbỉ\tsắc\ttư\tphong,\t(5)\nTrời\txanh\t...",
+      "timestamp": "2025-08-22T23:39:00.576237",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 302
+      }
+    }
+  ],
+  "fb4eb7a2-464a-47bd-81ad-eb75e8897931": [
+    {
+      "id": "84f92cac-8560-42ce-b2ec-caa3a073bd24",
+      "session_id": "fb4eb7a2-464a-47bd-81ad-eb75e8897931",
+      "user_id": "default_user",
+      "message": "liệt kê tài liệu đang có",
+      "response": "📚 **Danh sách tài liệu hiện có trong hệ thống (4 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n4. **truyen-kieu.pdf**\n   - Loại file: PDF\n   - Chunks trong RAG: 298\n\n",
+      "timestamp": "2025-08-22T23:42:21.533094",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: test_document.txt",
+            "filename": "test_saved.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: AI-info.txt",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "7e974603-969e-473a-b2e9-fbaa86211647",
+      "session_id": "fb4eb7a2-464a-47bd-81ad-eb75e8897931",
+      "user_id": "default_user",
+      "message": "tóm tắt tài liệu truyện kiều",
+      "response": "Tóm tắt truyen-kieu.pdf:\n\nTruyện\tKiều\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nTrời\txanh\tquen\tthói\tmá\thồng\tđánh\tghen.\nCảo\tthơm\tlần\tgiở\ttrước\tđèn,\nPhong\ttình\tcó\tlục\tcòn\ttruyền\tsử\txanh.\nRằng\tnăm\tGia\tTĩnh\ttriều\tMinh,\nCó\tnhà\tviên\tngoại\t...",
+      "timestamp": "2025-08-22T23:43:24.254260",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "a52842f2-a8b4-49e6-8bec-2df0c0167893",
+      "session_id": "fb4eb7a2-464a-47bd-81ad-eb75e8897931",
+      "user_id": "default_user",
+      "message": "tóm tắt tài liệu",
+      "response": "Tóm tắt truyen-kieu.pdf:\n\nTruyện\tKiều\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nTrời\txanh\tquen\tthói\tmá\thồng\tđánh\tghen.\nCảo\tthơm\tlần\tgiở\ttrước\tđèn,\nPhong\ttình\tcó\tlục\tcòn\ttruyền\tsử\txanh.\nRằng\tnăm\tGia\tTĩnh\ttriều\tMinh,\nCó\tnhà\tviên\tngoại\t...",
+      "timestamp": "2025-08-22T23:44:15.424262",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "e4e2af40-35b6-46a1-b5c9-5fb6593c40f7",
+      "session_id": "fb4eb7a2-464a-47bd-81ad-eb75e8897931",
+      "user_id": "default_user",
+      "message": "tóm tắt hướng dẫn nấu ăn",
+      "response": "Tóm tắt truyen-kieu.pdf:\n\nTruyện\tKiều\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nTrời\txanh\tquen\tthói\tmá\thồng\tđánh\tghen.\nCảo\tthơm\tlần\tgiở\ttrước\tđèn,\nPhong\ttình\tcó\tlục\tcòn\ttruyền\tsử\txanh.\nRằng\tnăm\tGia\tTĩnh\ttriều\tMinh,\nCó\tnhà\tviên\tngoại\t...",
+      "timestamp": "2025-08-22T23:44:23.351251",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 302
+      }
+    }
+  ],
+  "346fcbf5-8b95-40dd-a464-51d4aebc759e": [],
+  "999afcbe-26b7-4c7f-bf0b-f507d93d1444": [
+    {
+      "id": "041daa24-b9a6-41b1-9998-518122183bed",
+      "session_id": "999afcbe-26b7-4c7f-bf0b-f507d93d1444",
+      "user_id": "default_user",
+      "message": "liệt kê danh sách tài liệu",
+      "response": "📚 **Danh sách tài liệu hiện có trong hệ thống (4 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n4. **truyen-kieu.pdf**\n   - Loại file: PDF\n   - Chunks trong RAG: 298\n\n",
+      "timestamp": "2025-08-23T00:03:55.309322",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: test_document.txt",
+            "filename": "test_saved.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: AI-info.txt",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 0,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "e276411a-ee87-43c3-ae64-db87c53d2bf8",
+      "session_id": "999afcbe-26b7-4c7f-bf0b-f507d93d1444",
+      "user_id": "default_user",
+      "message": "tóm tắt truyện kiều trong 5 câu",
+      "response": "Tóm tắt truyen-kieu.pdf:\n\nTruyện\tKiều\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nTrời\txanh\tquen\tthói\tmá\thồng\tđánh\tghen.\nCảo\tthơm\tlần\tgiở\ttrước\tđèn,\nPhong\ttình\tcó\tlục\tcòn\ttruyền\tsử\txanh.\nRằng\tnăm\tGia\tTĩnh\ttriều\tMinh,\nCó\tnhà\tviên\tngoại\t...",
+      "timestamp": "2025-08-23T00:04:05.355673",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "a8bc8498-80e4-42c7-b192-7452d90d060a",
+      "session_id": "999afcbe-26b7-4c7f-bf0b-f507d93d1444",
+      "user_id": "default_user",
+      "message": "tóm tắt nấu ăn",
+      "response": "Tóm tắt truyen-kieu.pdf:\n\nTruyện\tKiều\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nTrời\txanh\tquen\tthói\tmá\thồng\tđánh\tghen.\nCảo\tthơm\tlần\tgiở\ttrước\tđèn,\nPhong\ttình\tcó\tlục\tcòn\ttruyền\tsử\txanh.\nRằng\tnăm\tGia\tTĩnh\ttriều\tMinh,\nCó\tnhà\tviên\tngoại\t...",
+      "timestamp": "2025-08-23T00:04:19.413215",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 302
+      }
+    },
+    {
+      "id": "73dcc613-3ba2-4398-9a0a-b69c33ada216",
+      "session_id": "999afcbe-26b7-4c7f-bf0b-f507d93d1444",
+      "user_id": "default_user",
+      "message": "thời tiết hôm nay",
+      "response": "Dựa trên thông tin tìm được từ tài liệu dự án, đây là những điểm chính:\n\n[File: truyen-kieu.pdf]\nRõ\tràng\tngồi\tđó\tchẳng\tlà\tThúc\tSinh?\nBây\tgiờ\ttình\tmới\trõ\ttình,\nThôi\tthôi\tđã\tmắc\tvào\tvành\tchẳng\tsai.\t(1810)\nChước\tđâu\tcó\tchước\tlạ\tđời?\nNgười\tđâu\tmà\tlại\tcó\tngười\ttinh\tma?\nRõ\tràng\tthật\tlứa\tđôi\tta,\nLàm\tra\tcon\tở\tchúa\tnhà\tđôi\tnơi.\nBề\tngoài\tthơn\tthớt\tnói\tcười,\t(1815)\nMà\ttrong\tnham\thiểm\tgiết\tngười\tkhông\tdao.\nBây\tgiờ\tđất\tthấp\ttrời\tcao,\nĂn\tlàm\tsao\tnói\tlàm\tsao\tbây\tgiờ?\nCàng\ttrông\tmặt\tcàng\tngẩn\tngơ,\nRuột\ttằm\tđòi\tđoạn\tnhư\ttơ\trối\tbời.\t(1820)\nSợ\tuy\tdám\tchẳng\tvâng\tlời,\nCúi\tđầu\tnép\txuống\ts...",
+      "timestamp": "2025-08-23T00:04:42.167531",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Rõ\tràng\tngồi\tđó\tchẳng\tlà\tThúc\tSinh?\nBây\tgiờ\ttình\tmới\trõ\ttình,\nThôi\tthôi\tđã\tmắc\tvào\tvành\tchẳng\tsai.\t(1810)\nChước\tđâu\tcó\tchước\tlạ\tđời?\nNgười\tđâu\tmà\tlại\tcó\tngười\ttinh\tma?\nRõ\tràng\tthật\tlứa\tđôi\tta,\nLàm\tra\t...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 404.7398681640625
+          },
+          {
+            "content": "Giao,\tđời\tĐường,\tcó\tngười\tyêu\tbị\tngười\tta\tbắt\tbán\tcho\tquan\tLiên\tsuý.\tChàng\tbuồn\trầu\tlàm\tbài\tthơ,\ttrong\tcó\ncâu:\tHầu\tmôn\tnhất\tnhập\tthâm\ttự\thải,\ttòng\tthử\tTiêu\tlàng\tthị\tlộ\tthân\t(Cửa\thầu\tvào\trồi\tthấy\tsâu\tn...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 400.0929260253906
+          },
+          {
+            "content": "xanh,\tnên\tgọi\tlà\tthanh\tsử.\n9.\tGia-tĩnh:\tNiên\thiệu\tvua\tThế\tTông,\tnhà\tMinh\t(1522-1566).\n10.\tHai\tkinh:\tTức\tBắc\tKinh\tvà\tNam\tKinh\t(Trung\tQuốc).\n11.\tViên\tngoại:\tMột\tchức\tquan\tgiữ\tviệc\tsổ\tsách\ttại\tcác\tbộ,\tđặ...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 399.6144714355469
+          },
+          {
+            "content": "bảy\tmươi,\tmà\tcòn\tcha\tmẹ\tgià,\tông\tthường\tmặc\táo\tngũ\tsắc\tsặc\tsỡ,\tra\tmúa\tở\ttrước\tsân,\trồi\tgiả\tcách\tngã,\tkhóc,\nnhư\ttrẻ\tcon,\tđể\tlàm\tcho\tcha\tmẹ\tvui\".\tĐây\tnói\tbóng\tsân\tnhà\tcho\tmẹ,\ttức\tnhà\tmình.\n1046.\tGốc\ttử:...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 398.4078369140625
+          },
+          {
+            "content": "Của\ttin\tgọi\tmột\tchút\tnày\tlàm\tghi.\nSẵn\ttay\tkhăn\tgâm\tquạt\tquỳ,\nVới\tcành\tthoa\tấy\ttức\tthì\tđổi\ttrao.\nMột\tlời\tvừa\tgắn\ttất\tgiao,\nMái\tsau\tdường\tcó\txôn\txao\ttiếng\tngười.\t(360)\nVội\tvàng\tlá\trụng\thoa\trơi,\nChàng\tvề...",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 398.0752868652344
+          }
+        ],
+        "chunks_used": 5,
+        "total_chunks": 302
+      }
+    }
+  ],
+  "3a0b6ea7-465d-48fe-a964-3ffb4767b2d9": [
+    {
+      "id": "b2cc676a-72b9-467b-a003-ee8423745c40",
+      "session_id": "3a0b6ea7-465d-48fe-a964-3ffb4767b2d9",
+      "user_id": "default_user",
+      "message": "liệt kê danh sách tài liệu đang có",
+      "response": "📚 **Danh sách tài liệu hiện có trong hệ thống (5 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n4. **truyen-kieu.pdf**\n   - Loại file: PDF\n   - Chunks trong RAG: 298\n\n5. **truyen-kieu.pdf**\n   - Loại file: PDF\n   - Chunks trong RAG: 298\n\n",
+      "timestamp": "2025-08-23T09:11:07.723006",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: test_document.txt",
+            "filename": "test_saved.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: AI-info.txt",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          },
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "1d26fb1369134c54a338e48ff4cfe009.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 0,
+        "total_chunks": 600
+      }
+    },
+    {
+      "id": "60d38072-a592-4138-b742-5a821ae462fb",
+      "session_id": "3a0b6ea7-465d-48fe-a964-3ffb4767b2d9",
+      "user_id": "default_user",
+      "message": "tóm tắt nội dung truyện kiều",
+      "response": "Tóm tắt truyen-kieu.pdf:\n\nTruyện\tKiều\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nTrời\txanh\tquen\tthói\tmá\thồng\tđánh\tghen.\nCảo\tthơm\tlần\tgiở\ttrước\tđèn,\nPhong\ttình\tcó\tlục\tcòn\ttruyền\tsử\txanh.\nRằng\tnăm\tGia\tTĩnh\ttriều\tMinh,\nCó\tnhà\tviên\tngoại\t...",
+      "timestamp": "2025-08-23T09:11:19.913386",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 600
+      }
+    },
+    {
+      "id": "b2c62814-ad04-4647-960a-ed6abbbcc295",
+      "session_id": "3a0b6ea7-465d-48fe-a964-3ffb4767b2d9",
+      "user_id": "default_user",
+      "message": "tóm tắt nấu ăn",
+      "response": "Tóm tắt truyen-kieu.pdf:\n\nTruyện\tKiều\nTruyện\tKiều\nKiều\tthăm\tmộ\tĐạm\tTiên\nChữ\ttài\tchữ\tmệnh\tkhéo\tlà\tghét\tnhau.\nTrải\tqua\tmột\tcuộc\tbể\tdâu,\nNhững\tđiều\ttrông\tthấy\tmà\tđau\tđớn\tlòng.\nTrời\txanh\tquen\tthói\tmá\thồng\tđánh\tghen.\nCảo\tthơm\tlần\tgiở\ttrước\tđèn,\nPhong\ttình\tcó\tlục\tcòn\ttruyền\tsử\txanh.\nRằng\tnăm\tGia\tTĩnh\ttriều\tMinh,\nCó\tnhà\tviên\tngoại\t...",
+      "timestamp": "2025-08-23T09:11:41.256907",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: truyen-kieu.pdf",
+            "filename": "af919b18ddd84e1b96caf4dd2a2733c3.pdf",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 298,
+        "total_chunks": 600
+      }
+    }
+  ],
+  "360eca05-b2f6-4c07-be27-f7940ac4ad12": [],
+  "a6cf4e50-7bab-4874-9910-608959f324d2": [],
+  "34829db5-1278-45cb-b309-cdb7cfae7339": [
+    {
+      "id": "e5a14912-16a1-4620-a985-5368e4a90934",
+      "session_id": "34829db5-1278-45cb-b309-cdb7cfae7339",
+      "user_id": "default_user",
+      "message": "liệt kê tài liệu đang có",
+      "response": "📚 **Danh sách tài liệu hiện có trong hệ thống (3 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n",
+      "timestamp": "2025-08-23T09:14:08.857621",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: test_document.txt",
+            "filename": "test_saved.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: AI-info.txt",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 0,
+        "total_chunks": 4
+      }
+    }
+  ],
+  "60f299c7-e793-412c-af54-d158a20471df": [],
+  "01d403e1-c398-4504-987d-a5c568dd5de2": [
+    {
+      "id": "4857207f-8496-4b3e-9862-351fde2ceb8d",
+      "session_id": "01d403e1-c398-4504-987d-a5c568dd5de2",
+      "user_id": "default_user",
+      "message": "liệt kê tài liệu đang có",
+      "response": "📚 **Danh sách tài liệu hiện có trong hệ thống (3 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n",
+      "timestamp": "2025-08-23T09:14:32.398425",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: test_document.txt",
+            "filename": "test_saved.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: AI-info.txt",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 0,
+        "total_chunks": 4
+      }
+    },
+    {
+      "id": "22adfa2f-5384-437d-a60d-95de00fa0223",
+      "session_id": "01d403e1-c398-4504-987d-a5c568dd5de2",
+      "user_id": "default_user",
+      "message": "tóm tắt hướng dẫn nấu ăn",
+      "response": "Tài liệu hướng dẫn nấu món đậu rim cà chua cung cấp công thức chi tiết để chế biến món ăn này. Để thực hiện, bạn cần chuẩn bị các nguyên liệu gồm 3–4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và tiêu xay. \n\nQuy trình nấu bắt đầu bằng việc cắt đậu phụ thành miếng vừa ăn và chiên vàng đều các mặt, sau đó để ráo dầu. Cà chua được rửa sạch và thái múi cau, hành khô thì bóc vỏ và băm nhỏ. Tiếp theo, bạn phi thơm hành với dầu trong chảo, sau đó cho cà chua vào đảo cho đến khi mềm. Để tạo sốt, thêm một ít nước và nêm nếm với nước mắm và đường cho vị chua ngọt hài hòa.\n\nSau khi cà chua đã mềm, cho đậu đã chiên vào chảo, đảo nhẹ để sốt thấm đều vào đậu, và rim trên lửa nhỏ khoảng 5–7 phút để đậu ngấm gia vị. Cuối cùng, rắc tiêu và hành lá thái nhỏ lên trên trước khi tắt bếp. Món đậu rim cà chua này rất thích hợp để ăn nóng cùng cơm trắng, mang lại hương vị thơm ngon và hấp dẫn cho bữa ăn.",
+      "timestamp": "2025-08-23T09:14:42.956771",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 4
+      }
+    },
+    {
+      "id": "7a8edc61-3690-4d62-bebc-a601b649dc7a",
+      "session_id": "01d403e1-c398-4504-987d-a5c568dd5de2",
+      "user_id": "default_user",
+      "message": "tóm tắt trong 1 dòng",
+      "response": "Tài liệu hướng dẫn nấu món đậu rim cà chua cung cấp công thức chi tiết để chế biến món ăn này. Để thực hiện, bạn cần chuẩn bị các nguyên liệu gồm 3-4 bìa đậu phụ, 3 quả cà chua chín, hành khô, dầu ăn, nước mắm, đường và tiêu xay. \n\nQuy trình nấu bắt đầu bằng việc cắt đậu phụ thành miếng vừa ăn và chiên vàng đều các mặt, sau đó để ráo dầu. Cà chua được rửa sạch và thái múi cau, hành khô thì bóc vỏ và băm nhỏ. Tiếp theo, bạn phi thơm hành với dầu trong chảo, sau đó cho cà chua vào xào cho đến khi mềm. Để tạo sốt, thêm một ít nước và nêm nếm với nước mắm và đường cho vị chua ngọt hài hòa.\n\nSau khi cà chua đã mềm, cho đậu đã chiên vào chảo, đảo nhẹ để đậu thấm đều sốt và rim trên lửa nhỏ khoảng 5-7 phút để gia vị ngấm vào đậu. Cuối cùng, rắc tiêu và hành lá thái nhỏ lên trên trước khi tắt bếp. Món đậu rim cà chua này rất thích hợp để ăn nóng cùng cơm trắng, mang lại hương vị thơm ngon và hấp dẫn.",
+      "timestamp": "2025-08-23T09:14:54.957534",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 1,
+        "total_chunks": 4
+      }
+    }
   ]
 }

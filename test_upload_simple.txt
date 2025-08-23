@@ -1,0 +1,22 @@
+AI Chatbot RAG - Hệ thống Quản lý Tài liệu Dự án
+
+Tổng quan dự án:
+Dự án AI Chatbot RAG được thiết kế để xây dựng một hệ thống chatbot thông minh có khả năng quản lý và tương tác với tài liệu dự án. Hệ thống sử dụng kỹ thuật RAG (Retrieval-Augmented Generation) để cung cấp câu trả lời chính xác dựa trên nội dung tài liệu.
+
+Các tính năng chính:
+1. Upload và quản lý tài liệu (PDF, TXT)
+2. Tự động xử lý và index tài liệu vào hệ thống vector
+3. Chatbot có khả năng trả lời câu hỏi về tài liệu
+4. Tìm kiếm thông tin nâng cao trong tài liệu
+5. Tóm tắt tự động nội dung tài liệu
+6. Giao diện người dùng thân thiện giống ChatGPT
+
+Công nghệ sử dụng:
+- Backend: Python FastAPI
+- Vector Database: FAISS
+- AI Model: Azure OpenAI GPT-4o-mini
+- Frontend: React 18 + TailwindCSS
+- Langchain Framework
+
+Mục tiêu dự án:
+Xây dựng một hệ thống hoàn chỉnh giúp người dùng dễ dàng quản lý tài liệu dự án và có thể đặt câu hỏi để nhận thông tin chính xác từ tài liệu đó, thay vì phải đọc qua toàn bộ tài liệu.

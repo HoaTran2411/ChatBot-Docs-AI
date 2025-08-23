@@ -188,10 +188,12 @@ def main():
     print("\n🎉 Setup completed successfully!")
     print("\n📋 Next steps:")
     print("1. Edit backend/.env with your Azure OpenAI credentials")
-    print("2. Start backend: cd backend && uvicorn app.main:app --reload")
-    print("3. Start frontend: cd frontend && npm run dev")
-    print("4. Open http://localhost:3000 in your browser")
-    print("\n📚 For more information, see README.md files in each directory")
+    print("2. 🚀 Run project with ONE command:")
+    print("   - Windows: run_project.bat")
+    print("   - macOS/Linux: ./run_project.sh")
+    print("   - Or: python run_project.py")
+    print("3. Open http://localhost:3000 in your browser")
+    print("\n📚 For more information, see README.md")
 
 if __name__ == "__main__":
     main()

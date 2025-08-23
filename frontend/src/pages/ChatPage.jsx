@@ -249,9 +249,9 @@ const ChatPage = () => {
         </p>
         
         {/* Debug info */}
-        <div className="text-xs text-gray-400 p-2 bg-gray-50 rounded mt-2">
+        {/* <div className="text-xs text-gray-400 p-2 bg-gray-50 rounded mt-2">
           Debug: isLoading={isLoading.toString()}, inputMessage="{inputMessage}", isSendButtonEnabled={isSendButtonEnabled.toString()}, hasError={error ? 'true' : 'false'}
-        </div>
+        </div> */}
       </div>
     </div>
   )

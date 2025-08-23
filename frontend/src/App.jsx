@@ -3,11 +3,25 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import ChatPage from './pages/ChatPage'
 import ManageDocsPage from './pages/ManageDocsPage'
+import PDFViewer from './components/PDFViewer'
+import TextViewer from './components/TextViewer'
 import { ChatProvider } from './contexts/ChatContext'
 
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [viewingPDF, setViewingPDF] = useState(null)
+  const [viewingText, setViewingText] = useState(null)
   const location = useLocation()
+
+  const handleViewDocument = (filename) => {
+    const fileExt = filename.split('.').pop().toLowerCase()
+    
+    if (fileExt === 'pdf') {
+      setViewingPDF(filename)
+    } else if (fileExt === 'txt') {
+      setViewingText(filename)
+    }
+  }
 
   return (
     <ChatProvider>
@@ -17,6 +31,7 @@ function App() {
           isOpen={sidebarOpen} 
           onToggle={() => setSidebarOpen(!sidebarOpen)}
           currentPath={location.pathname}
+          onViewDocument={handleViewDocument}
         />
         
         {/* Main Content */}
@@ -56,6 +71,21 @@ function App() {
           </main>
         </div>
       </div>
+
+      {/* Document Viewers */}
+      {viewingPDF && (
+        <PDFViewer
+          filename={viewingPDF}
+          onClose={() => setViewingPDF(null)}
+        />
+      )}
+
+      {viewingText && (
+        <TextViewer
+          filename={viewingText}
+          onClose={() => setViewingText(null)}
+        />
+      )}
     </ChatProvider>
   )
 }

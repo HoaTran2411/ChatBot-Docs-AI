@@ -1,10 +1,12 @@
 from fastapi import APIRouter, HTTPException, UploadFile, File, Form
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from typing import List, Optional
 import os
 import uuid
 from datetime import datetime
+from pathlib import Path
 
 from ..services.rag_service import rag_service
 from ..utils.file_utils import (
@@ -79,42 +81,94 @@ async def list_documents():
     Lấy danh sách tài liệu đã upload
     """
     try:
+        # Check both upload and docs directories for backward compatibility
         upload_dir = get_upload_dir()
-        files = list_files_in_directory(upload_dir)
+        docs_dir = str(Path(__file__).parent.parent / "data" / "docs")
+        
+        print(f"🔍 Looking for documents in: {upload_dir}")
+        print(f"🔍 Also checking legacy docs directory: {docs_dir}")
+        
+        # Get files from both directories
+        upload_files = list_files_in_directory(upload_dir)
+        docs_files = list_files_in_directory(docs_dir)
+        
+        # Combine files, avoiding duplicates
+        all_files = {}
+        for file_info in upload_files:
+            all_files[file_info["filename"]] = file_info
+        
+        for file_info in docs_files:
+            if file_info["filename"] not in all_files:
+                all_files[file_info["filename"]] = file_info
+        
+        files = list(all_files.values())
+        print(f"📁 Found {len(files)} total files ({len(upload_files)} in uploads, {len(docs_files)} in docs)")
         
         # Get RAG stats for each document
-        rag_documents = rag_service.list_documents()
+        try:
+            rag_documents = rag_service.list_documents()
+            print(f"📊 RAG documents: {len(rag_documents)}")
+        except Exception as rag_error:
+            print(f"⚠️ Warning: Could not get RAG documents: {rag_error}")
+            rag_documents = []
+        
         rag_stats = {}
         
-        for doc_name in rag_documents:
-            # Count chunks for this document
-            chunk_count = sum(1 for meta in rag_service.chunk_metadata if meta["filename"] == doc_name)
-            rag_stats[doc_name] = chunk_count
+        for doc_info in rag_documents:
+            try:
+                # doc_info is a dictionary, we need the filename from it
+                filename = doc_info.get("filename", "")
+                if filename:
+                    # Count chunks for this document
+                    chunk_count = sum(1 for meta in rag_service.chunk_metadata if meta["filename"] == filename)
+                    rag_stats[filename] = chunk_count
+                    print(f"📊 Document {filename}: {chunk_count} chunks")
+            except Exception as e:
+                print(f"⚠️ Warning: Could not count chunks for {doc_info}: {e}")
+                if filename:
+                    rag_stats[filename] = 0
         
         # Combine file info with RAG stats
         documents = []
         for file_info in files:
-            # Get original filename from RAG metadata if available
-            original_filename = file_info["filename"]  # Default to stored filename
-            for meta in rag_service.chunk_metadata:
-                if meta["filename"] == file_info["filename"] and "original_filename" in meta:
-                    original_filename = meta["original_filename"]
-                    break
-            
-            doc_info = DocumentInfo(
-                filename=file_info["filename"],
-                original_filename=original_filename,
-                file_path=file_info["file_path"],
-                size_mb=file_info["size_mb"],
-                file_type=file_info["file_type"],
-                created_time=file_info["created_time"],
-                chunks_in_rag=rag_stats.get(file_info["filename"], 0)
-            )
-            documents.append(doc_info)
+            try:
+                # Get original filename from RAG metadata if available
+                original_filename = file_info["filename"]  # Default to stored filename
+                
+                # Look for original_filename in RAG metadata
+                try:
+                    for meta in rag_service.chunk_metadata:
+                        if meta["filename"] == file_info["filename"] and "original_filename" in meta:
+                            original_filename = meta["original_filename"]
+                            print(f"Found original filename for {file_info['filename']}: {original_filename}")
+                            break
+                except Exception as e:
+                    print(f"⚠️ Warning: Could not search RAG metadata: {e}")
+                
+                # Debug: print what we're getting
+                print(f"File: {file_info['filename']}, Original: {original_filename}")
+                
+                doc_info = DocumentInfo(
+                    filename=file_info["filename"],
+                    original_filename=original_filename,
+                    file_path=file_info["file_path"],
+                    size_mb=file_info["size_mb"],
+                    file_type=file_info["file_type"],
+                    created_time=file_info["created_time"],
+                    chunks_in_rag=rag_stats.get(file_info["filename"], 0)
+                )
+                documents.append(doc_info)
+            except Exception as e:
+                print(f"⚠️ Warning: Could not process file {file_info.get('filename', 'unknown')}: {e}")
+                continue
         
+        print(f"✅ Successfully processed {len(documents)} documents")
         return documents
         
     except Exception as e:
+        print(f"❌ Error in list_documents: {str(e)}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Lỗi khi lấy danh sách tài liệu: {str(e)}")
 
 @router.get("/documents/{filename}")
@@ -148,6 +202,119 @@ async def get_document(filename: str):
         if "404" in str(e):
             raise e
         raise HTTPException(status_code=500, detail=f"Lỗi khi đọc tài liệu: {str(e)}")
+
+@router.get("/documents/{filename}/download")
+async def download_document(filename: str):
+    """
+    Download tài liệu
+    """
+    try:
+        # Validate filename
+        if not filename or filename == "undefined":
+            raise HTTPException(status_code=400, detail="Tên file không hợp lệ")
+        
+        upload_dir = get_upload_dir()
+        file_path = os.path.join(upload_dir, filename)
+        
+        if not os.path.exists(file_path):
+            raise HTTPException(status_code=404, detail="Tài liệu không tồn tại")
+        
+        # Get original filename from RAG metadata if available
+        original_filename = filename
+        for meta in rag_service.chunk_metadata:
+            if meta["filename"] == filename and "original_filename" in meta:
+                original_filename = meta["original_filename"]
+                break
+        
+        # Get file extension
+        file_ext = os.path.splitext(filename)[1].lower()
+        
+        # Set appropriate media type
+        media_type = 'application/octet-stream'
+        if file_ext == '.pdf':
+            media_type = 'application/pdf'
+        elif file_ext == '.txt':
+            media_type = 'text/plain'
+        
+        # Return file for download
+        return FileResponse(
+            path=file_path,
+            filename=original_filename,
+            media_type=media_type,
+            headers={
+                'Content-Disposition': f'attachment; filename="{original_filename}"'
+            }
+        )
+        
+    except Exception as e:
+        if "404" in str(e):
+            raise e
+        raise HTTPException(status_code=500, detail=f"Lỗi khi download tài liệu: {str(e)}")
+
+@router.get("/documents/{filename}/view")
+async def view_document(filename: str):
+    """
+    Xem tài liệu (PDF viewer hoặc text viewer)
+    """
+    try:
+        # Validate filename
+        if not filename or filename == "undefined":
+            raise HTTPException(status_code=400, detail="Tên file không hợp lệ")
+        
+        upload_dir = get_upload_dir()
+        file_path = os.path.join(upload_dir, filename)
+        
+        if not os.path.exists(file_path):
+            raise HTTPException(status_code=404, detail="Tài liệu không tồn tại")
+        
+        file_ext = os.path.splitext(filename)[1].lower()
+        
+        if file_ext == '.pdf':
+            # Get original filename from RAG metadata if available
+            original_filename = filename
+            for meta in rag_service.chunk_metadata:
+                if meta["filename"] == filename and "original_filename" in meta:
+                    original_filename = meta["original_filename"]
+                    break
+            
+            # Return PDF file for viewing with original filename in header
+            return FileResponse(
+                path=file_path,
+                media_type='application/pdf',
+                headers={
+                    'Content-Disposition': f'inline; filename="{original_filename}"'
+                }
+            )
+        elif file_ext == '.txt':
+            # Return text content directly
+            content = get_file_content(file_path)
+            if content is None:
+                raise HTTPException(status_code=500, detail="Không thể đọc nội dung tài liệu")
+            
+            # Clean up content - remove extra quotes and fix newlines
+            if content.startswith('"') and content.endswith('"'):
+                content = content[1:-1]  # Remove surrounding quotes
+            
+            # Convert \n to actual newlines
+            content = content.replace('\\n', '\n')
+            
+            # Return as plain text with proper headers
+            from fastapi.responses import Response
+            return Response(
+                content=content,
+                media_type='text/plain; charset=utf-8',
+                headers={
+                    'Content-Disposition': 'inline',
+                    'Content-Type': 'text/plain; charset=utf-8'
+                }
+            )
+        else:
+            raise HTTPException(status_code=400, detail="File type không được hỗ trợ để xem")
+        
+    except Exception as e:
+        if "404" in str(e):
+            raise e
+        raise HTTPException(status_code=500, detail=f"Lỗi khi xem tài liệu: {str(e)}")
 
 @router.delete("/documents/{filename}", response_model=DeleteResponse)
 async def delete_document(filename: str):
@@ -258,3 +425,62 @@ async def reindex_documents():
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Lỗi khi reindex: {str(e)}")
+
+@router.get("/documents/test-text/{filename}")
+async def test_text_reading(filename: str):
+    """
+    Test endpoint để kiểm tra việc đọc file text
+    """
+    try:
+        upload_dir = get_upload_dir()
+        file_path = os.path.join(upload_dir, filename)
+        
+        if not os.path.exists(file_path):
+            raise HTTPException(status_code=404, detail="File không tồn tại")
+        
+        # Đọc file trực tiếp
+        with open(file_path, 'r', encoding='utf-8') as f:
+            raw_content = f.read()
+        
+        # Đọc qua get_file_content
+        processed_content = get_file_content(file_path)
+        
+        return {
+            "filename": filename,
+            "raw_content_length": len(raw_content),
+            "raw_content_start": repr(raw_content[:100]),
+            "raw_content_end": repr(raw_content[-100:]),
+            "processed_content_length": len(processed_content) if processed_content else 0,
+            "processed_content_start": repr(processed_content[:100]) if processed_content else None,
+            "processed_content_end": repr(processed_content[-100:]) if processed_content else None,
+            "file_size_bytes": os.path.getsize(file_path)
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Lỗi khi test: {str(e)}")
+
+@router.get("/documents/raw-text/{filename}")
+async def get_raw_text(filename: str):
+    """
+    Lấy nội dung file text thô, không qua xử lý
+    """
+    try:
+        upload_dir = get_upload_dir()
+        file_path = os.path.join(upload_dir, filename)
+        
+        if not os.path.exists(file_path):
+            raise HTTPException(status_code=404, detail="File không tồn tại")
+        
+        # Đọc file trực tiếp
+        with open(file_path, 'r', encoding='utf-8') as f:
+            content = f.read()
+        
+        # Return raw content
+        from fastapi.responses import Response
+        return Response(
+            content=content,
+            media_type='text/plain; charset=utf-8'
+        )
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Lỗi khi đọc file: {str(e)}")

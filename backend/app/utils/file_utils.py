@@ -22,13 +22,16 @@ def ensure_directories():
             directory.mkdir(parents=True, exist_ok=True)
             print(f"✅ Directory ensured: {directory}")
         except Exception as e:
-            print(f"❌ Error creating directory {directory}: {str(e)}")
-            raise
+            print(f"⚠️ Warning: Could not create directory {directory}: {str(e)}")
+            # Don't raise the error, just log it
+            print(f"⚠️ Continuing without directory: {directory}")
 
 def get_upload_dir() -> str:
     """Lấy đường dẫn thư mục upload"""
     current_dir = Path(__file__).parent.parent
-    return os.getenv("UPLOAD_DIR", str(current_dir / "data" / "docs"))
+    upload_dir = os.getenv("UPLOAD_DIR", str(current_dir / "data" / "uploads"))
+    print(f"🔍 Upload directory: {upload_dir}")
+    return upload_dir
 
 def get_faiss_index_dir() -> str:
     """Lấy đường dẫn thư mục FAISS index"""

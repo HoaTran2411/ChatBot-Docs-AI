@@ -49,43 +49,23 @@ async def chat_with_rag_legacy(chat_message: LegacyChatMessage):
         
         # Handle document list request
         if any(keyword in message_lower for keyword in ["danh sách", "list", "tài liệu", "documents", "files"]):
-            from ..utils.file_utils import list_files_in_directory, get_upload_dir
+            documents = rag_service.list_documents()
             
-            try:
-                upload_dir = get_upload_dir()
-                files = list_files_in_directory(upload_dir)
-                
-                if not files:
-                    answer = "Hiện tại chưa có tài liệu nào được upload. Vui lòng upload một số tài liệu để bắt đầu."
-                else:
-                    answer = f"Danh sách tài liệu hiện có ({len(files)} tài liệu):\n\n"
-                    for i, file_info in enumerate(files, 1):
-                        # Get original filename from RAG metadata if available
-                        original_filename = file_info["filename"]
-                        for meta in rag_service.chunk_metadata:
-                            if meta["filename"] == file_info["filename"] and "original_filename" in meta:
-                                original_filename = meta["original_filename"]
-                                break
-                        
-                        answer += f"{i}. **{original_filename}**\n"
-                        answer += f"   - Loại file: {file_info['file_type'].upper()}\n"
-                        answer += f"   - Kích thước: {file_info['size_mb']:.2f} MB\n"
-                        answer += f"   - Chunks trong RAG: {sum(1 for meta in rag_service.chunk_metadata if meta['filename'] == file_info['filename'])}\n\n"
-                
-                response = {
-                    "answer": answer,
-                    "sources": [],
-                    "chunks_used": 0,
-                    "total_chunks": len(rag_service.document_chunks)
-                }
-                
-            except Exception as e:
-                response = {
-                    "answer": f"Xin lỗi, có lỗi khi lấy danh sách tài liệu: {str(e)}",
-                    "sources": [],
-                    "chunks_used": 0,
-                    "total_chunks": len(rag_service.document_chunks)
-                }
+            if not documents:
+                answer = "Hiện tại chưa có tài liệu nào được upload. Vui lòng upload một số tài liệu để bắt đầu."
+            else:
+                answer = f"📚 **Danh sách tài liệu hiện có trong hệ thống ({len(documents)} tài liệu):**\n\n"
+                for i, doc in enumerate(documents, 1):
+                    answer += f"{i}. **{doc['original_filename']}**\n"
+                    answer += f"   - Loại file: {doc['file_type']}\n"
+                    answer += f"   - Chunks trong RAG: {doc['chunk_count']}\n\n"
+            
+            response = {
+                "answer": answer,
+                "sources": [{"content": f"Document: {doc['original_filename']}", "filename": doc['filename'], "score": 1.0} for doc in documents],
+                "chunks_used": 0,
+                "total_chunks": len(rag_service.document_chunks)
+            }
         else:
             # Query RAG system for normal questions
             response = await rag_service.query(
@@ -165,16 +145,16 @@ async def send_message_with_session(session_id: str, request: ChatRequest):
         if session.user_id != request.user_id:
             raise HTTPException(status_code=403, detail="Không có quyền truy cập session này")
         
-        # Get conversation context
-        context = ""
+        # Get conversation context for better understanding
+        conversation_context = ""
         if request.include_history:
-            context = chat_session_service.get_session_context(session_id, request.history_limit)
+            conversation_context = chat_session_service.get_session_context(session_id, request.history_limit)
         
-        # Query RAG system directly with the user's question
-        # Don't include chat history context to prioritize document search
+        # Query RAG system with conversation context
         rag_response = await rag_service.query(
             question=request.message,
-            top_k=5
+            top_k=5,
+            conversation_context=conversation_context
         )
         
         # Save message to session
@@ -192,8 +172,8 @@ async def send_message_with_session(session_id: str, request: ChatRequest):
         
         # Generate context summary
         context_summary = None
-        if context:
-            context_summary = f"Dựa trên {len(context.split('User:')) - 1} câu hỏi trước đó, "
+        if conversation_context:
+            context_summary = f"Dựa trên {len(conversation_context.split('User:')) - 1} câu hỏi trước đó, "
         
         return ChatResponse(
             session_id=session_id,
@@ -201,12 +181,97 @@ async def send_message_with_session(session_id: str, request: ChatRequest):
             message=request.message,
             response=rag_response["answer"],
             timestamp=chat_message.timestamp,
-            context_used=context.split('\n\n') if context else [],
+            context_used=conversation_context.split('\n\n') if conversation_context else [],
             history_summary=context_summary
         )
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Lỗi khi xử lý tin nhắn: {str(e)}")
+
+@router.post("/chat/summarize")
+async def summarize_document(request: dict):
+    """
+    Tóm tắt tài liệu cụ thể
+    """
+    try:
+        document_name = request.get("document_name")
+        if not document_name:
+            raise HTTPException(status_code=400, detail="document_name là bắt buộc")
+        
+        summary_result = await rag_service.summarize_document(document_name)
+        return summary_result
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Lỗi khi tóm tắt tài liệu: {str(e)}")
+
+@router.post("/chat/search")
+async def search_documents(request: dict):
+    """
+    Tìm kiếm nâng cao trong tài liệu
+    """
+    try:
+        query = request.get("query")
+        top_k = request.get("top_k", 10)
+        
+        if not query:
+            raise HTTPException(status_code=400, detail="Query là bắt buộc")
+        
+        search_result = await rag_service.search_documents(query, top_k)
+        return search_result
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Lỗi khi tìm kiếm: {str(e)}")
+
+@router.get("/chat/list-documents")
+async def list_documents():
+    """
+    Lấy danh sách tất cả tài liệu đã upload
+    """
+    try:
+        documents = rag_service.list_documents()
+        return {
+            "documents": documents,
+            "total_documents": len(documents),
+            "message": f"Tìm thấy {len(documents)} tài liệu trong hệ thống"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Lỗi khi lấy danh sách tài liệu: {str(e)}")
+
+@router.get("/chat/project-info")
+async def get_project_info():
+    """
+    Lấy thông tin tổng quan về dự án từ tài liệu
+    """
+    try:
+        # Get project summary from RAG system using available documents
+        project_summary = "Thông tin dự án từ tài liệu:\n\n"
+        
+        # Get unique documents from RAG metadata
+        documents = rag_service.list_documents()
+        
+        if not documents:
+            return {
+                "project_summary": "Chưa có tài liệu nào được upload vào hệ thống.",
+                "total_documents": 0,
+                "document_types": []
+            }
+        
+        # Get summary for each document
+        for doc in documents:
+            try:
+                summary_result = await rag_service.summarize_document(doc["filename"])
+                project_summary += f"📄 {doc['original_filename']}:\n{summary_result['summary']}\n\n"
+            except Exception as e:
+                project_summary += f"📄 {doc['original_filename']}:\nKhông thể tóm tắt tài liệu này.\n\n"
+        
+        return {
+            "project_summary": project_summary,
+            "total_documents": len(documents),
+            "document_types": list(set(doc["file_type"] for doc in documents))
+        }
+        
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Lỗi khi lấy thông tin dự án: {str(e)}")
 
 @router.get("/chat/sessions/{session_id}/history", response_model=ChatHistory)
 async def get_session_history(session_id: str, user_id: str, limit: Optional[int] = 20):
@@ -329,47 +394,52 @@ async def get_chat_stats():
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Lỗi khi lấy thống kê: {str(e)}")
 
-@router.post("/chat/summarize")
-async def summarize_document(doc_id: str):
+# New specific function endpoints
+@router.post("/chat/summarize-document")
+async def summarize_specific_document(request: dict):
     """
-    Tóm tắt một document cụ thể
+    Tóm tắt một document cụ thể theo tên
     """
     try:
-        # Query RAG system với câu hỏi tóm tắt
-        response = await rag_service.query(
-            question="Hãy tóm tắt tài liệu này một cách ngắn gọn và dễ hiểu",
-            top_k=10
-        )
+        document_name = request.get("document_name")
+        if not document_name:
+            raise HTTPException(status_code=400, detail="document_name là bắt buộc")
         
-        return {
-            "summary": response["answer"],
-            "sources_used": len(response["sources"]),
-            "document_id": doc_id
-        }
+        summary_result = await rag_service.summarize_document(document_name)
+        return summary_result
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Lỗi khi tóm tắt tài liệu: {str(e)}")
 
-@router.post("/chat/search")
-async def search_in_documents(query: str, top_k: Optional[int] = 5):
+@router.post("/chat/search-documents")
+async def search_in_documents(request: dict):
     """
     Tìm kiếm thông tin trong documents
     """
     try:
-        if not query.strip():
+        query = request.get("query")
+        top_k = request.get("top_k", 5)
+        
+        if not query or not query.strip():
             raise HTTPException(status_code=400, detail="Từ khóa tìm kiếm không được để trống")
         
-        response = await rag_service.query(
-            question=query,
-            top_k=top_k
-        )
-        
-        return {
-            "query": query,
-            "results": response["sources"],
-            "total_results": len(response["sources"]),
-            "answer": response["answer"]
-        }
+        search_result = await rag_service.search_documents(query, top_k)
+        return search_result
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Lỗi khi tìm kiếm: {str(e)}")
+
+@router.get("/chat/documents")
+async def get_all_documents():
+    """
+    Lấy danh sách tất cả tài liệu
+    """
+    try:
+        documents = rag_service.list_documents()
+        return {
+            "documents": documents,
+            "total_documents": len(documents),
+            "message": f"Tìm thấy {len(documents)} tài liệu trong hệ thống"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Lỗi khi lấy danh sách tài liệu: {str(e)}")

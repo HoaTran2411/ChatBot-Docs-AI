@@ -138,6 +138,29 @@ export const documentsAPI = {
     return api.get(`/documents/${filename}`)
   },
 
+  // Download document
+  downloadDocument: async (filename) => {
+    return api.get(`/documents/${filename}/download`, {
+      responseType: 'blob'
+    })
+  },
+
+  // View document
+  viewDocument: async (filename) => {
+    const fileExt = filename.split('.').pop().toLowerCase()
+    if (fileExt === 'pdf') {
+      // PDF cần responseType blob
+      return api.get(`/documents/${filename}/view`, {
+        responseType: 'blob'
+      })
+    } else {
+      // Text file cần responseType text
+      return api.get(`/documents/${filename}/view`, {
+        responseType: 'text'
+      })
+    }
+  },
+
   // Delete document
   deleteDocument: async (filename) => {
     return api.delete(`/documents/${filename}`)

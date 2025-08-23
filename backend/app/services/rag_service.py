@@ -3,7 +3,7 @@ import json
 import pickle
 import numpy as np
 import faiss
-from typing import List, Dict
+from typing import List, Dict, Optional
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -53,28 +53,46 @@ class RAGService:
         try:
             print("🔄 Initializing RAG Service...")
 
-            embedding_service.initialize()
+            try:
+                embedding_service.initialize()
+                print("✅ Embedding service initialized")
+            except Exception as e:
+                print(f"⚠️ Warning: Could not initialize embedding service: {e}")
 
-            self.text_splitter = RecursiveCharacterTextSplitter(
-                chunk_size=1000,
-                chunk_overlap=200,
-                length_function=len,
-                separators=["\n\n", "\n", ". ", " ", ""],
-            )
+            try:
+                self.text_splitter = RecursiveCharacterTextSplitter(
+                    chunk_size=1000,
+                    chunk_overlap=200,
+                    length_function=len,
+                    separators=["\n\n", "\n", ". ", " ", ""],
+                )
+                print("✅ Text splitter initialized")
+            except Exception as e:
+                print(f"⚠️ Warning: Could not initialize text splitter: {e}")
 
             if self.api_key and self.endpoint:
-                await self._initialize_openai_proxy()
+                try:
+                    await self._initialize_openai_proxy()
+                except Exception as e:
+                    print(f"⚠️ Warning: Could not initialize OpenAI proxy: {e}")
             else:
                 print(
                     "⚠️ API key hoặc endpoint chưa cấu hình, chỉ dùng local embedding service"
                 )
 
-            await self._load_faiss_index()
+            try:
+                await self._load_faiss_index()
+                print("✅ FAISS index loaded")
+            except Exception as e:
+                print(f"⚠️ Warning: Could not load FAISS index: {e}")
 
             print("✅ RAG Service initialized successfully")
         except Exception as e:
             print(f"❌ Error initializing RAG Service: {str(e)}")
-            raise
+            import traceback
+            traceback.print_exc()
+            # Don't raise the error, just log it
+            print("⚠️ RAG Service initialization failed, but continuing...")
 
     async def _initialize_openai_proxy(self):
         try:
@@ -220,13 +238,25 @@ class RAGService:
             print(f"❌ Error adding document {filename}: {str(e)}")
             raise
 
-    def list_documents(self) -> List[str]:
-        """Lấy danh sách tên các tài liệu đã thêm vào RAG"""
+    def list_documents(self) -> List[Dict]:
+        """Lấy danh sách tất cả tài liệu đã upload với thông tin chi tiết"""
         try:
-            unique_docs = set()
+            documents = {}
             for meta in self.chunk_metadata:
-                unique_docs.add(meta["filename"])
-            return list(unique_docs)
+                filename = meta["filename"]
+                original_filename = meta.get("original_filename", filename)
+                
+                if filename not in documents:
+                    documents[filename] = {
+                        "filename": filename,
+                        "original_filename": original_filename,
+                        "chunk_count": 0,
+                        "file_type": filename.split('.')[-1].upper() if '.' in filename else "UNKNOWN"
+                    }
+                
+                documents[filename]["chunk_count"] += 1
+            
+            return list(documents.values())
         except Exception as e:
             print(f"❌ Error listing documents: {str(e)}")
             return []
@@ -301,30 +331,24 @@ class RAGService:
         """Tìm kiếm trong RAG system"""
         try:
             print(f"🔍 Searching for: '{query}'")
-            print(f"📊 FAISS index status: {'Available' if self.faiss_index else 'Not available'}")
-            print(f"📊 FAISS index total: {self.faiss_index.ntotal if self.faiss_index else 0}")
             
             if not self.faiss_index or self.faiss_index.ntotal == 0:
                 print("⚠️ No FAISS index available or empty")
                 return []
             
             # Generate query embedding
-            print("🔄 Generating query embedding...")
             query_embedding = embedding_service.get_single_embedding(query)
-            print(f"✅ Query embedding shape: {query_embedding.shape}")
             
-            # Search in FAISS index with higher top_k for better filtering
-            search_k = min(top_k * 3, self.faiss_index.ntotal)  # Get more candidates
-            print("🔍 Searching in FAISS index...")
+            # Search in FAISS index
+            search_k = min(top_k * 3, self.faiss_index.ntotal)
             scores, indices = self.faiss_index.search(
                 query_embedding.reshape(1, -1).astype('float32'), 
                 search_k
             )
-            print(f"✅ Search completed. Scores: {scores[0]}, Indices: {indices[0]}")
             
             # Filter results by relevance score threshold
             results = []
-            min_score_threshold = 0.1  # Minimum similarity score
+            min_score_threshold = 0.1
             
             for score, idx in zip(scores[0], indices[0]):
                 if idx < len(self.document_chunks) and score > min_score_threshold:
@@ -343,30 +367,123 @@ class RAGService:
             
         except Exception as e:
             print(f"❌ Error searching: {str(e)}")
-            import traceback
-            traceback.print_exc()
             return []
 
-    async def query(self, question: str, top_k: int = 5) -> Dict:
+    async def query(self, question: str, top_k: int = 5, conversation_context: Optional[str] = None) -> Dict:
         """Query RAG system với câu hỏi và trả về câu trả lời"""
         try:
             print(f"🔍 Querying RAG system: '{question}'")
             print(f"📊 Total chunks available: {len(self.document_chunks)}")
             
+            # Check if user is asking about project documents
+            question_lower = question.lower()
+            
+            # Check for document-specific requests
+            is_asking_for_files = any(keyword in question_lower for keyword in [
+                "tên file", "file nào", "tài liệu nào", "liệt kê", "danh sách", 
+                "có bao nhiêu", "hiện có", "trong hệ thống", "upload", "tài liệu"
+            ])
+            
+            is_asking_for_summary = any(keyword in question_lower for keyword in [
+                "tóm tắt", "tóm gọn", "tóm lược", "tổng kết", "tổng hợp", "summary", "summarize"
+            ])
+            
+            # Check if user is asking for summary of a specific document
+            is_asking_for_document_summary = (
+                is_asking_for_summary and 
+                any(keyword in question_lower for keyword in ["tài liệu", "document", "file", "văn bản"])
+            )
+            
+            # Handle document list request
+            if is_asking_for_files:
+                documents = self.list_documents()
+                if documents:
+                    file_list = f"📚 **Danh sách tài liệu hiện có trong hệ thống ({len(documents)} tài liệu):**\n\n"
+                    for i, doc in enumerate(documents, 1):
+                        file_list += f"{i}. **{doc['original_filename']}**\n"
+                        file_list += f"   - Loại file: {doc['file_type']}\n"
+                        file_list += f"   - Chunks trong RAG: {doc['chunk_count']}\n\n"
+                    
+                    return {
+                        "answer": file_list,
+                        "sources": [{"content": f"Document: {doc['original_filename']}", "filename": doc['filename'], "score": 1.0} for doc in documents],
+                        "chunks_used": 0,
+                        "total_chunks": len(self.document_chunks)
+                    }
+                else:
+                    return {
+                        "answer": "Hiện tại chưa có tài liệu nào được upload vào hệ thống. Vui lòng upload một số tài liệu để bắt đầu.",
+                        "sources": [],
+                        "chunks_used": 0,
+                        "total_chunks": 0
+                    }
+            
             # Search relevant chunks
             search_results = await self.search(question, top_k)
-            print(f"🔎 Found {len(search_results)} relevant chunks")
             
+            # If no search results and not asking for files, return project-only message
             if not search_results:
-                print("⚠️ No relevant chunks found")
                 return {
-                    "answer": "Xin lỗi, tôi không tìm thấy thông tin liên quan trong tài liệu. Vui lòng thử câu hỏi khác hoặc upload thêm tài liệu.",
+                    "answer": "Xin lỗi, tôi chỉ có thể trả lời dựa trên tài liệu dự án đã được tải lên. Tôi không tìm thấy thông tin liên quan đến câu hỏi của bạn trong tài liệu hiện có.",
                     "sources": [],
                     "chunks_used": 0,
                     "total_chunks": len(self.document_chunks)
                 }
             
-            # Prepare context from search results with file information
+            # Handle summary requests
+            if is_asking_for_summary and search_results:
+                try:
+                    # Try to find document name from conversation context or question
+                    target_filename = None
+                    target_original_filename = None
+                    
+                    # First, check conversation context for document references
+                    if conversation_context:
+                        # Look for document names mentioned in previous conversation
+                        for meta in self.chunk_metadata:
+                            filename = meta["filename"]
+                            original_filename = meta.get("original_filename", filename)
+                            
+                            # Check if document name appears in context
+                            if original_filename.lower() in conversation_context.lower():
+                                target_filename = filename
+                                target_original_filename = original_filename
+                                print(f"✅ Found document from conversation context: {original_filename}")
+                                break
+                    
+                    # If no document found in context, try to find by question content
+                    if not target_filename:
+                        for result in search_results:
+                            filename = result["metadata"]["filename"]
+                            original_filename = result["metadata"].get("original_filename", filename)
+                            
+                            # Check if the question contains parts of the document name
+                            if any(name_part in question_lower for name_part in original_filename.lower().split()):
+                                target_filename = filename
+                                target_original_filename = original_filename
+                                print(f"✅ Found document by name in question: {original_filename}")
+                                break
+                    
+                    # If still no document found, use the first result
+                    if not target_filename:
+                        target_filename = search_results[0]["metadata"]["filename"]
+                        target_original_filename = search_results[0]["metadata"].get("original_filename", target_filename)
+                        print(f"⚠️ Using first result as fallback: {target_original_filename}")
+                    
+                    # Generate summary for the document
+                    summary_result = await self.summarize_document(target_filename)
+                    return {
+                        "answer": summary_result["summary"],
+                        "sources": [{"content": f"Document: {target_original_filename}", "filename": target_filename, "score": 1.0}],
+                        "chunks_used": summary_result["chunks_used"],
+                        "total_chunks": len(self.document_chunks)
+                    }
+                    
+                except Exception as e:
+                    print(f"❌ Error handling summary request: {str(e)}")
+                    # Continue with normal processing if summary fails
+            
+            # Prepare context from search results
             context_parts = []
             file_info = {}
             
@@ -381,34 +498,38 @@ class RAGService:
             
             context = "\n\n".join(context_parts)
             
-            # Add file list to context if asking about files
-            if any(keyword in question.lower() for keyword in ["tên file", "file nào", "tài liệu nào"]):
-                file_list = "\n\nDanh sách file có trong hệ thống:\n"
-                for filename, original_name in file_info.items():
-                    file_list += f"- {original_name}\n"
-                context = file_list + "\n\n" + context
-            
             # Generate answer using LLM if available
             if self.llm:
                 try:
                     from langchain_core.prompts import ChatPromptTemplate
                     
-                    prompt = ChatPromptTemplate.from_template("""
-                    Bạn là một trợ lý AI chuyên về tìm kiếm và trả lời dựa trên tài liệu. Hãy tập trung vào việc tìm kiếm thông tin cụ thể trong tài liệu được cung cấp.
+                    # Create context-aware prompt
+                    context_prompt = ""
+                    if conversation_context:
+                        context_prompt = f"""
+                        Lịch sử hội thoại trước đó:
+                        {conversation_context}
+                        
+                        """
+                    
+                    prompt = ChatPromptTemplate.from_template(f"""
+                    Bạn là một trợ lý AI chuyên về tìm kiếm và trả lời dựa trên tài liệu dự án. Hãy tập trung vào việc tìm kiếm thông tin cụ thể trong tài liệu được cung cấp.
 
-                    Thông tin từ tài liệu:
-                    {context}
+                    {context_prompt}Thông tin từ tài liệu dự án:
+                    {{context}}
 
-                    Câu hỏi của người dùng: {question}
+                    Câu hỏi của người dùng: {{question}}
 
                     Hướng dẫn trả lời:
-                    1. Tìm kiếm thông tin cụ thể liên quan đến câu hỏi trong tài liệu
-                    2. Trả lời dựa trên thông tin tìm được, không dựa vào kiến thức chung
-                    3. Nếu tìm thấy thông tin, hãy trích dẫn cụ thể từ tài liệu
-                    4. Nếu câu hỏi về "nội dung tài liệu", "thông tin trong tài liệu", hãy tóm tắt nội dung chính
-                    5. Nếu câu hỏi về "tên file", hãy liệt kê tên các file có trong tài liệu
-                    6. Nếu không tìm thấy thông tin liên quan, hãy nói rõ "Không tìm thấy thông tin này trong tài liệu"
-                    7. Không sử dụng thông tin từ cuộc trò chuyện trước đó, chỉ dựa vào tài liệu hiện tại
+                    1. **Chỉ trả lời dựa trên thông tin từ tài liệu dự án được cung cấp**
+                    2. **Nếu câu hỏi về nội dung cụ thể**: Tìm kiếm thông tin liên quan và trả lời dựa trên tài liệu
+                    3. **Nếu câu hỏi về "có bao nhiêu"**: Đưa ra số lượng chính xác từ tài liệu
+                    4. **Nếu câu hỏi về tóm tắt**: Tạo tóm tắt ngắn gọn, súc tích theo yêu cầu cụ thể**
+                    5. **Luôn trả lời dựa trên thông tin tìm được, không dựa vào kiến thức chung**
+                    6. **Nếu không tìm thấy thông tin liên quan**: Nói rõ "Không tìm thấy thông tin này trong tài liệu dự án"
+                    7. **Sử dụng context từ cuộc trò chuyện trước đó nếu có để hiểu rõ hơn về câu hỏi**
+                    8. **Không trích dẫn nguyên văn, hãy diễn đạt lại bằng lời của bạn**
+                    9. **Luôn nhắc nhở rằng bạn chỉ trả lời dựa trên tài liệu dự án**
 
                     Trả lời:
                     """)
@@ -423,10 +544,10 @@ class RAGService:
                     
                 except Exception as e:
                     print(f"❌ Error generating answer with LLM: {str(e)}")
-                    answer = f"Dựa trên thông tin tìm được, đây là những điểm chính:\n\n{context[:500]}..."
+                    answer = f"Dựa trên thông tin tìm được từ tài liệu dự án, đây là những điểm chính:\n\n{context[:500]}..."
             else:
                 # Fallback: return context if no LLM available
-                answer = f"Dựa trên thông tin tìm được, đây là những điểm chính:\n\n{context[:500]}..."
+                answer = f"Dựa trên thông tin tìm được từ tài liệu dự án, đây là những điểm chính:\n\n{context[:500]}..."
             
             # Prepare sources
             sources = []
@@ -451,6 +572,180 @@ class RAGService:
                 "sources": [],
                 "chunks_used": 0,
                 "total_chunks": len(self.document_chunks)
+            }
+
+    async def summarize_document(self, document_name: str) -> Dict:
+        """Tóm tắt nội dung một tài liệu cụ thể"""
+        try:
+            print(f"📝 Summarizing document: {document_name}")
+            
+            # Find document by name (support both filename and original_filename)
+            target_filename = None
+            target_original_filename = None
+            
+            for meta in self.chunk_metadata:
+                filename = meta["filename"]
+                original_filename = meta.get("original_filename", filename)
+                
+                if filename == document_name or original_filename == document_name:
+                    target_filename = filename
+                    target_original_filename = original_filename
+                    break
+            
+            if not target_filename:
+                return {
+                    "summary": f"Không tìm thấy tài liệu '{document_name}' trong hệ thống",
+                    "chunks_used": 0
+                }
+            
+            # Get all chunks for this document
+            doc_chunks = []
+            for i, meta in enumerate(self.chunk_metadata):
+                if meta["filename"] == target_filename:
+                    doc_chunks.append(self.document_chunks[i])
+            
+            if not doc_chunks:
+                return {
+                    "summary": f"Không tìm thấy nội dung cho tài liệu {target_original_filename}",
+                    "chunks_used": 0
+                }
+            
+            # Combine all chunks
+            full_content = "\n\n".join(doc_chunks)
+            
+            if self.llm:
+                try:
+                    from langchain_core.prompts import ChatPromptTemplate
+                    
+                    prompt = ChatPromptTemplate.from_template("""
+                    Bạn là một trợ lý AI chuyên về tóm tắt tài liệu dự án. Hãy tóm tắt nội dung chính của tài liệu sau:
+
+                    Nội dung tài liệu:
+                    {content}
+
+                    Hướng dẫn tóm tắt:
+                    1. Tóm tắt ngắn gọn nhưng đầy đủ nội dung chính
+                    2. Nêu rõ các điểm quan trọng và mục tiêu chính
+                    3. Sử dụng ngôn ngữ rõ ràng, dễ hiểu
+                    4. Tập trung vào thông tin liên quan đến dự án
+                    5. Độ dài tóm tắt khoảng 200-300 từ
+                    6. Không hiển thị metadata như tác giả, editor, website, line numbers
+                    7. Chỉ tóm tắt nội dung chính của tài liệu
+
+                    Tóm tắt:
+                    """)
+                    
+                    chain = prompt | self.llm
+                    response = await chain.ainvoke({
+                        "content": full_content
+                    })
+                    
+                    summary = response.content
+                    
+                except Exception as e:
+                    print(f"❌ Error generating summary with LLM: {str(e)}")
+                    # Clean content and create simple summary
+                    clean_content = []
+                    for line in full_content.split('\n'):
+                        line = line.strip()
+                        if line and not any(meta in line.lower() for meta in [
+                            'tác giả:', 'edit epub:', 'ebook miễn phí', 'www.', '.com', ':', '(', ')'
+                        ]):
+                            clean_content.append(line)
+                    
+                    clean_text = '\n'.join(clean_content)
+                    summary = f"Tóm tắt {target_original_filename}:\n\n{clean_text[:300]}..."
+            else:
+                # Fallback: create simple summary
+                clean_content = []
+                for line in full_content.split('\n'):
+                    line = line.strip()
+                    if line and not any(meta in line.lower() for meta in [
+                        'tác giả:', 'edit epub:', 'ebook miễn phí', 'www.', '.com', ':', '(', ')'
+                    ]):
+                        clean_content.append(line)
+                
+                clean_text = '\n'.join(clean_content)
+                summary = f"Tóm tắt {target_original_filename}:\n\n{clean_text[:300]}..."
+            
+            return {
+                "summary": summary,
+                "chunks_used": len(doc_chunks),
+                "document_name": target_original_filename
+            }
+            
+        except Exception as e:
+            print(f"❌ Error summarizing document: {str(e)}")
+            return {
+                "summary": f"Xin lỗi, có lỗi xảy ra khi tóm tắt tài liệu: {str(e)}",
+                "chunks_used": 0
+            }
+
+    async def search_documents(self, query: str, top_k: int = 10) -> Dict:
+        """Tìm kiếm và trả về danh sách tài liệu có nội dung liên quan đến query"""
+        try:
+            print(f"🔍 Advanced search: '{query}'")
+            
+            # Search relevant chunks
+            search_results = await self.search(query, top_k)
+            
+            if not search_results:
+                return {
+                    "results": [],
+                    "total_found": 0,
+                    "message": "Không tìm thấy kết quả nào phù hợp trong tài liệu dự án"
+                }
+            
+            # Group results by document
+            results_by_doc = {}
+            for result in search_results:
+                filename = result["metadata"]["filename"]
+                original_filename = result["metadata"].get("original_filename", filename)
+                
+                if filename not in results_by_doc:
+                    results_by_doc[filename] = {
+                        "original_filename": original_filename,
+                        "chunks": [],
+                        "total_score": 0
+                    }
+                
+                results_by_doc[filename]["chunks"].append({
+                    "content": result["chunk"],
+                    "score": result["score"]
+                })
+                results_by_doc[filename]["total_score"] += result["score"]
+            
+            # Sort documents by relevance
+            sorted_docs = sorted(
+                results_by_doc.items(),
+                key=lambda x: x[1]["total_score"],
+                reverse=True
+            )
+            
+            # Format results
+            formatted_results = []
+            for filename, doc_info in sorted_docs:
+                formatted_results.append({
+                    "filename": filename,
+                    "original_filename": doc_info["original_filename"],
+                    "chunks": doc_info["chunks"],
+                    "total_score": doc_info["total_score"],
+                    "chunk_count": len(doc_info["chunks"])
+                })
+            
+            return {
+                "results": formatted_results,
+                "total_found": len(formatted_results),
+                "query": query,
+                "message": f"Tìm thấy {len(formatted_results)} tài liệu liên quan đến '{query}'"
+            }
+            
+        except Exception as e:
+            print(f"❌ Error in advanced search: {str(e)}")
+            return {
+                "results": [],
+                "total_found": 0,
+                "message": f"Xin lỗi, có lỗi xảy ra khi tìm kiếm: {str(e)}"
             }
 
 

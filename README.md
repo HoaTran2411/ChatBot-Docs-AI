@@ -2,13 +2,20 @@
 
 Hệ thống AI Chatbot với khả năng tìm kiếm và trả lời dựa trên tài liệu (RAG - Retrieval-Augmented Generation).
 
+> **⚡ Quick Start**: Xem [QUICK_START.md](QUICK_START.md) để chạy project chỉ với 1 dòng lệnh!
+
 ## 🚀 Tính năng
 
-- **Upload và quản lý tài liệu**: Hỗ trợ file TXT và PDF
-- **Tìm kiếm thông minh**: Sử dụng FAISS vector database
-- **Chat với AI**: Tương tác với tài liệu thông qua chatbot
-- **Giao diện web**: React frontend với Tailwind CSS
-- **API RESTful**: FastAPI backend
+- **Upload và quản lý tài liệu**: Hỗ trợ file TXT và PDF với validation
+- **Tìm kiếm thông minh**: Sử dụng FAISS vector database với semantic search
+- **Chat với AI**: Tương tác với tài liệu dự án thông qua chatbot RAG
+- **Tóm tắt tự động**: Tự động tóm tắt nội dung tài liệu
+- **Tìm kiếm nâng cao**: Tìm kiếm theo relevance score và group theo document
+- **Giao diện web**: React frontend với Tailwind CSS giống ChatGPT
+- **Statistics Dashboard**: Thống kê real-time về tài liệu và hệ thống
+- **Recent Documents**: Click để xem tài liệu trực tiếp từ sidebar
+- **API RESTful**: FastAPI backend với function calling
+- **Project-focused**: Chuyên biệt cho tài liệu dự án, không sử dụng kiến thức chung
 
 ## 📁 Cấu trúc dự án
 
@@ -36,9 +43,9 @@ Workshop_05/
 
 ### Yêu cầu hệ thống
 
-- Python 3.8+
-- Node.js 16+
-- Git
+- **Python 3.8+** (Khuyến nghị Python 3.12)
+- **Node.js 16+** (Khuyến nghị Node.js 18+)
+- **Git**
 
 ### 1. Clone repository
 
@@ -65,9 +72,11 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Tạo file .env từ template
-cp env.example .env
+cp env.example .env  # macOS/Linux
+# Hoặc Windows:
+copy env.example .env
 
-# Chỉnh sửa file .env với thông tin Azure OpenAI
+# ⚠️ QUAN TRỌNG: Chỉnh sửa file .env với thông tin Azure OpenAI
 # AZURE_OPENAI_API_KEY=your_api_key
 # AZURE_OPENAI_EMBEDDING_API_KEY=your_embedding_key
 # AZURE_OPENAI_ENDPOINT=your_endpoint
@@ -85,9 +94,89 @@ npm install
 yarn install
 ```
 
-## 🚀 Chạy ứng dụng
+### 4. Cài đặt script chạy tự động
 
-### Backend
+**Windows:**
+```bash
+# Script đã sẵn sàng, không cần cài đặt gì thêm
+# Nếu dùng PowerShell và bị chặn execution policy:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+**macOS/Linux:**
+```bash
+# Cấp quyền thực thi cho script
+chmod +x run_project.sh
+```
+
+### 5. 🔧 Xử lý lỗi dependencies (nếu cần)
+
+Nếu gặp lỗi khi cài đặt dependencies, hãy thử:
+
+```bash
+cd backend
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # macOS/Linux
+
+# Cài đặt lại các package có vấn đề
+pip uninstall pydantic pydantic-core -y
+pip install pydantic==2.7.4
+
+pip uninstall numpy -y
+pip install numpy
+
+pip uninstall faiss-cpu -y
+pip install faiss-cpu
+
+pip uninstall langchain langchain-openai langchain-community langchain-core -y
+pip install -r requirements.txt
+
+# Kiểm tra import
+python -c "import app.main; print('Import successful')"
+```
+
+## 🚀 Chạy ứng dụng (Chỉ 1 dòng lệnh!)
+
+### ⚡ Cách chạy nhanh nhất:
+
+**Windows:**
+```bash
+# Command Prompt:
+run_project.bat
+
+# PowerShell:
+.\run_project.ps1
+
+# Nếu bị chặn execution policy:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+.\run_project.ps1
+```
+
+**macOS/Linux:**
+```bash
+# Cấp quyền thực thi (chỉ cần làm 1 lần)
+chmod +x run_project.sh
+
+# Chạy project
+./run_project.sh
+```
+
+**Hoặc sử dụng Python trực tiếp:**
+```bash
+python run_project.py
+```
+
+### 🎯 **Kết quả mong đợi:**
+- ✅ Backend tự động khởi động tại: **http://localhost:8000**
+- ✅ Frontend tự động khởi động tại: **http://localhost:3000**
+- ✅ API Documentation tại: **http://localhost:8000/docs**
+- ✅ Tự động dừng tất cả services khi nhấn **Ctrl+C**
+
+---
+
+### 🔧 Cách chạy thủ công (nếu cần):
+
+#### Backend
 
 ```bash
 cd backend
@@ -102,7 +191,7 @@ python run_backend.py
 
 Backend sẽ chạy tại: http://localhost:8000
 
-### Frontend
+#### Frontend
 
 ```bash
 cd frontend
@@ -148,6 +237,8 @@ FAISS_INDEX_DIR=app/data/faiss_index
 - `POST /api/documents/upload` - Upload tài liệu
 - `GET /api/documents` - Lấy danh sách tài liệu
 - `GET /api/documents/{filename}` - Lấy nội dung tài liệu
+- `GET /api/documents/{filename}/view` - Xem tài liệu (PDF viewer hoặc text viewer)
+- `GET /api/documents/{filename}/download` - Download tài liệu
 - `DELETE /api/documents/{filename}` - Xóa tài liệu
 
 ### Chat
@@ -162,9 +253,23 @@ FAISS_INDEX_DIR=app/data/faiss_index
 
 ## 📚 Sử dụng
 
+### 🚀 **Kiểm tra project đã chạy thành công:**
+
+1. **Backend**: Mở http://localhost:8000/docs - phải thấy Swagger UI
+2. **Frontend**: Mở http://localhost:3000 - phải thấy giao diện web
+3. **API Test**: Thử gọi API tại http://localhost:8000/api/documents
+
+### 📖 **Sử dụng ứng dụng:**
+
 1. **Upload tài liệu**: Sử dụng giao diện web để upload file TXT hoặc PDF
-2. **Chat với AI**: Gửi câu hỏi về nội dung tài liệu
-3. **Quản lý tài liệu**: Xem, tải xuống hoặc xóa tài liệu
+2. **Chat với AI**: Tương tác với tài liệu thông qua chatbot
+3. **Quản lý tài liệu**: 
+   - **👁️ Xem tài liệu**: Click vào icon mắt để xem PDF hoặc text
+   - **⬇️ Download**: Click vào icon download để tải về máy
+   - **🗑️ Xóa**: Click vào icon thùng rác để xóa tài liệu
+4. **Tính năng xem nâng cao**:
+   - **PDF Viewer**: Zoom, xoay, download trực tiếp
+   - **Text Viewer**: Tìm kiếm, copy nội dung, download
 
 ## 🧪 Testing
 
@@ -181,6 +286,9 @@ python test_upload.py
 
 # Test backend endpoints
 python test_final.py
+
+# Test document features (NEW!)
+python test_document_features.py
 ```
 
 ### Frontend Tests
@@ -214,6 +322,56 @@ npm test
 - Đảm bảo backend đang chạy tại port 8000
 - Kiểm tra CORS configuration
 - Kiểm tra network connectivity
+
+### 🔧 Lỗi dependencies thường gặp
+
+#### Lỗi pydantic/numpy/faiss
+```bash
+cd backend
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # macOS/Linux
+
+# Cài đặt lại các package có vấn đề
+pip uninstall pydantic pydantic-core -y
+pip install pydantic==2.7.4
+
+pip uninstall numpy -y
+pip install numpy
+
+pip uninstall faiss-cpu -y
+pip install faiss-cpu
+```
+
+#### Lỗi langchain
+```bash
+pip uninstall langchain langchain-openai langchain-community langchain-core -y
+pip install -r requirements.txt
+```
+
+#### Kiểm tra import thành công
+```bash
+python -c "import app.main; print('Import successful')"
+```
+
+### 🚨 Lỗi ECONNREFUSED
+Nếu frontend gặp lỗi `ECONNREFUSED`:
+1. **Kiểm tra backend có đang chạy không:**
+   ```bash
+   netstat -ano | findstr :8000  # Windows
+   netstat -tulpn | grep :8000   # macOS/Linux
+   ```
+
+2. **Kiểm tra virtual environment:**
+   ```bash
+   cd backend
+   venv\Scripts\activate  # Windows
+   # source venv/bin/activate  # macOS/Linux
+   ```
+
+3. **Khởi động backend thủ công:**
+   ```bash
+   python run_backend.py
+   ```
 
 ## 📄 License
 
