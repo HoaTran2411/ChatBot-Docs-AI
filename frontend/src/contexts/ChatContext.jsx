@@ -174,8 +174,9 @@ export const ChatProvider = ({ children }) => {
         content: response.response,
         timestamp: new Date().toISOString(),
         sources: response.context_used || [],
-        chunksUsed: 0,
-        historySummary: response.history_summary
+        chunksUsed: response.metadata?.chunks_used || 0,
+        historySummary: response.history_summary,
+        metadata: response.metadata || {}  // Thêm metadata từ response
       }
       dispatch({ type: 'ADD_MESSAGE', payload: aiMessage })
 

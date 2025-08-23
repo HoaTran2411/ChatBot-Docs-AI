@@ -241,5 +241,14 @@
     "title": "New Chat Session",
     "message_count": 3,
     "is_active": true
+  },
+  "2df09700-da26-4edf-9410-80c5100e6798": {
+    "id": "2df09700-da26-4edf-9410-80c5100e6798",
+    "user_id": "default_user",
+    "created_at": "2025-08-23T09:28:13.025737",
+    "updated_at": "2025-08-23T09:28:22.765479",
+    "title": "New Chat Session",
+    "message_count": 2,
+    "is_active": true
   }
 }

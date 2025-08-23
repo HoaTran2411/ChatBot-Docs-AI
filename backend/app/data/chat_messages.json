@@ -1433,5 +1433,71 @@
         "total_chunks": 4
       }
     }
+  ],
+  "2df09700-da26-4edf-9410-80c5100e6798": [
+    {
+      "id": "077e8db3-0a0b-4d2a-9e70-1e20cd1e35c1",
+      "session_id": "2df09700-da26-4edf-9410-80c5100e6798",
+      "user_id": "default_user",
+      "message": "liệt kê tài liệu",
+      "response": "📚 **Danh sách tài liệu hiện có trong hệ thống (3 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n",
+      "timestamp": "2025-08-23T09:28:17.977265",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: test_document.txt",
+            "filename": "test_saved.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: AI-info.txt",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 0,
+        "total_chunks": 4,
+        "processing_method": "file_list",
+        "model_used": "unknown"
+      }
+    },
+    {
+      "id": "951a0c6a-12b6-466f-8c68-5f3023f882d1",
+      "session_id": "2df09700-da26-4edf-9410-80c5100e6798",
+      "user_id": "default_user",
+      "message": "tóm tắt tài liệu AI",
+      "response": "📚 **Danh sách tài liệu hiện có trong hệ thống (3 tài liệu):**\n\n1. **test_document.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n2. **AI-info.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 2\n\n3. **Hướng dẫn nấu ăn.txt**\n   - Loại file: TXT\n   - Chunks trong RAG: 1\n\n",
+      "timestamp": "2025-08-23T09:28:22.765479",
+      "message_type": "user",
+      "metadata": {
+        "sources": [
+          {
+            "content": "Document: test_document.txt",
+            "filename": "test_saved.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: AI-info.txt",
+            "filename": "1b877bdb1ccc4233ab04d3125aa69eb3.txt",
+            "score": 1.0
+          },
+          {
+            "content": "Document: Hướng dẫn nấu ăn.txt",
+            "filename": "4d0f87fc923147eeb7dbce80600c8d07.txt",
+            "score": 1.0
+          }
+        ],
+        "chunks_used": 0,
+        "total_chunks": 4,
+        "processing_method": "file_list",
+        "model_used": "unknown"
+      }
+    }
   ]
 }

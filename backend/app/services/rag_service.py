@@ -7,9 +7,11 @@ from typing import List, Dict, Optional
 from pathlib import Path
 from dotenv import load_dotenv
 
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+from langchain_openai import ChatOpenAI, AzureOpenAIEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from .embedding_service import embedding_service
 from ..utils.file_utils import get_faiss_index_dir, get_file_content
@@ -73,8 +75,9 @@ class RAGService:
             if self.api_key and self.endpoint:
                 try:
                     await self._initialize_openai_proxy()
+                    print("✅ Azure OpenAI Chat initialized")
                 except Exception as e:
-                    print(f"⚠️ Warning: Could not initialize OpenAI proxy: {e}")
+                    print(f"⚠️ Warning: Could not initialize Azure OpenAI Chat: {e}")
             else:
                 print(
                     "⚠️ API key hoặc endpoint chưa cấu hình, chỉ dùng local embedding service"
@@ -96,28 +99,32 @@ class RAGService:
 
     async def _initialize_openai_proxy(self):
         try:
-            # Embeddings
-            self.embeddings = OpenAIEmbeddings(
-                model=self.embedding_model_name,
+            # Embeddings - Sử dụng AzureOpenAIEmbeddings
+            self.embeddings = AzureOpenAIEmbeddings(
+                azure_deployment="text-embedding-3-small",
                 openai_api_key=self.embedding_api_key,
-                openai_api_base=self.endpoint,
+                azure_endpoint=self.endpoint,
+                openai_api_version=self.api_version,
+                chunk_size=1000,
             )
-            print(f"✅ Embedding model initialized: {self.embedding_model_name}")
 
             # Chat model
             self.llm = ChatOpenAI(
-                model=self.chat_model_name,
+                azure_deployment=self.chat_model_name,
+                openai_api_type="azure",
                 openai_api_key=self.api_key,
-                openai_api_base=self.endpoint,
-                temperature=0.1,
-                max_tokens=1000,
+                azure_endpoint=self.endpoint,
+                openai_api_version=self.api_version,
+                temperature=0.7,
+                max_tokens=2000,
+                streaming=False,
             )
-            print(f"✅ Chat model initialized: {self.chat_model_name}")
 
+            print(f"✅ Azure OpenAI initialized with model: {self.chat_model_name}")
+            
         except Exception as e:
-            print(f"❌ Error initializing OpenAI proxy: {str(e)}")
-            self.embeddings = None
-            self.llm = None
+            print(f"❌ Error initializing Azure OpenAI: {str(e)}")
+            raise
 
     async def _load_faiss_index(self):
         try:
@@ -369,32 +376,128 @@ class RAGService:
             print(f"❌ Error searching: {str(e)}")
             return []
 
-    async def query(self, question: str, top_k: int = 5, conversation_context: Optional[str] = None) -> Dict:
-        """Query RAG system với câu hỏi và trả về câu trả lời"""
+    async def query_with_azure_chat(self, question: str, search_results: List[Dict], conversation_context: str = "") -> Dict:
+        """
+        Xử lý câu hỏi thông qua Azure OpenAI Chat với kết quả RAG search
+        """
         try:
-            print(f"🔍 Querying RAG system: '{question}'")
-            print(f"📊 Total chunks available: {len(self.document_chunks)}")
+            if not self.llm:
+                return {
+                    "answer": "Xin lỗi, Azure OpenAI Chat chưa được khởi tạo. Vui lòng kiểm tra cấu hình.",
+                    "sources": [],
+                    "chunks_used": len(search_results),
+                    "total_chunks": len(self.document_chunks),
+                    "processing_method": "fallback"
+                }
+
+            # Chuẩn bị context từ kết quả RAG search
+            context_parts = []
+            file_info = {}
             
-            # Check if user is asking about project documents
-            question_lower = question.lower()
+            for result in search_results:
+                filename = result["metadata"]["filename"]
+                original_filename = result["metadata"].get("original_filename", filename)
+                
+                if filename not in file_info:
+                    file_info[filename] = original_filename
+                
+                context_parts.append(f"[File: {original_filename}]\n{result['chunk']}")
             
-            # Check for document-specific requests
+            context = "\n\n".join(context_parts)
+            
+            # Tạo system prompt cho Azure OpenAI
+            system_prompt = """Bạn là một trợ lý AI chuyên về tìm kiếm và trả lời dựa trên tài liệu dự án. 
+
+HƯỚNG DẪN QUAN TRỌNG:
+1. **CHỈ trả lời dựa trên thông tin từ tài liệu dự án được cung cấp**
+2. **KHÔNG sử dụng kiến thức chung hoặc thông tin bên ngoài**
+3. **Nếu không tìm thấy thông tin trong tài liệu**: Nói rõ "Không tìm thấy thông tin này trong tài liệu dự án"
+4. **Luôn nhắc nhở rằng bạn chỉ trả lời dựa trên tài liệu dự án**
+5. **Sử dụng context từ cuộc trò chuyện trước đó nếu có để hiểu rõ hơn**
+6. **Không trích dẫn nguyên văn, hãy diễn đạt lại bằng lời của bạn**
+7. **Trả lời ngắn gọn, súc tích và dễ hiểu**
+
+Thông tin từ tài liệu dự án:
+{context}
+
+Lịch sử hội thoại trước đó:
+{conversation_history}
+
+Câu hỏi của người dùng: {question}
+
+Hãy trả lời dựa trên thông tin từ tài liệu dự án:"""
+
+            # Chuẩn bị conversation history
+            conversation_history = conversation_context if conversation_context else "Chưa có lịch sử hội thoại trước đó."
+            
+            # Tạo messages cho Azure OpenAI
+            messages = [
+                SystemMessage(content=system_prompt.format(
+                    context=context,
+                    conversation_history=conversation_history,
+                    question=question
+                )),
+                HumanMessage(content=question)
+            ]
+
+            print(f"🤖 Sending to Azure OpenAI Chat with {len(search_results)} search results")
+            
+            # Gọi Azure OpenAI Chat
+            response = await self.llm.ainvoke(messages)
+            
+            answer = response.content
+            
+            print(f"✅ Azure OpenAI Chat response received: {len(answer)} characters")
+            
+            # Chuẩn bị sources
+            sources = []
+            for result in search_results:
+                sources.append({
+                    "content": result["chunk"][:200] + "...",
+                    "filename": result["metadata"]["filename"],
+                    "original_filename": result["metadata"].get("original_filename", result["metadata"]["filename"]),
+                    "score": result["score"]
+                })
+            
+            return {
+                "answer": answer,
+                "sources": sources,
+                "chunks_used": len(search_results),
+                "total_chunks": len(self.document_chunks),
+                "processing_method": "azure_openai_chat",
+                "model_used": self.chat_model_name
+            }
+            
+        except Exception as e:
+            print(f"❌ Error in Azure OpenAI Chat processing: {str(e)}")
+            # Fallback to basic context return
+            return {
+                "answer": f"Dựa trên thông tin tìm được từ tài liệu dự án, đây là những điểm chính:\n\n{context[:500]}...\n\n⚠️ Có lỗi khi xử lý với Azure OpenAI Chat: {str(e)}",
+                "sources": [],
+                "chunks_used": len(search_results),
+                "total_chunks": len(self.document_chunks),
+                "processing_method": "fallback_with_error"
+            }
+
+    async def query(self, question: str, top_k: int = 5, conversation_context: str = "") -> Dict:
+        """
+        Query RAG system với tích hợp Azure OpenAI Chat
+        """
+        try:
+            print(f"🔍 Querying RAG system: {question[:100]}...")
+            
+            # Check if asking for file list
+            question_lower = question.lower().strip()
             is_asking_for_files = any(keyword in question_lower for keyword in [
-                "tên file", "file nào", "tài liệu nào", "liệt kê", "danh sách", 
-                "có bao nhiêu", "hiện có", "trong hệ thống", "upload", "tài liệu"
+                "danh sách", "list", "tài liệu", "documents", "files", "có bao nhiêu", "upload"
             ])
             
+            # Check if asking for summary
             is_asking_for_summary = any(keyword in question_lower for keyword in [
-                "tóm tắt", "tóm gọn", "tóm lược", "tổng kết", "tổng hợp", "summary", "summarize"
+                "tóm tắt", "summary", "tổng kết", "tổng quan"
             ])
             
-            # Check if user is asking for summary of a specific document
-            is_asking_for_document_summary = (
-                is_asking_for_summary and 
-                any(keyword in question_lower for keyword in ["tài liệu", "document", "file", "văn bản"])
-            )
-            
-            # Handle document list request
+            # Handle file list request
             if is_asking_for_files:
                 documents = self.list_documents()
                 if documents:
@@ -408,14 +511,16 @@ class RAGService:
                         "answer": file_list,
                         "sources": [{"content": f"Document: {doc['original_filename']}", "filename": doc['filename'], "score": 1.0} for doc in documents],
                         "chunks_used": 0,
-                        "total_chunks": len(self.document_chunks)
+                        "total_chunks": len(self.document_chunks),
+                        "processing_method": "file_list"
                     }
                 else:
                     return {
                         "answer": "Hiện tại chưa có tài liệu nào được upload vào hệ thống. Vui lòng upload một số tài liệu để bắt đầu.",
                         "sources": [],
                         "chunks_used": 0,
-                        "total_chunks": 0
+                        "total_chunks": 0,
+                        "processing_method": "no_documents"
                     }
             
             # Search relevant chunks
@@ -427,7 +532,8 @@ class RAGService:
                     "answer": "Xin lỗi, tôi chỉ có thể trả lời dựa trên tài liệu dự án đã được tải lên. Tôi không tìm thấy thông tin liên quan đến câu hỏi của bạn trong tài liệu hiện có.",
                     "sources": [],
                     "chunks_used": 0,
-                    "total_chunks": len(self.document_chunks)
+                    "total_chunks": len(self.document_chunks),
+                    "processing_method": "no_search_results"
                 }
             
             # Handle summary requests
@@ -476,94 +582,17 @@ class RAGService:
                         "answer": summary_result["summary"],
                         "sources": [{"content": f"Document: {target_original_filename}", "filename": target_filename, "score": 1.0}],
                         "chunks_used": summary_result["chunks_used"],
-                        "total_chunks": len(self.document_chunks)
+                        "total_chunks": len(self.document_chunks),
+                        "processing_method": "document_summary"
                     }
                     
                 except Exception as e:
                     print(f"❌ Error handling summary request: {str(e)}")
                     # Continue with normal processing if summary fails
             
-            # Prepare context from search results
-            context_parts = []
-            file_info = {}
-            
-            for result in search_results:
-                filename = result["metadata"]["filename"]
-                original_filename = result["metadata"].get("original_filename", filename)
-                
-                if filename not in file_info:
-                    file_info[filename] = original_filename
-                
-                context_parts.append(f"[File: {original_filename}]\n{result['chunk']}")
-            
-            context = "\n\n".join(context_parts)
-            
-            # Generate answer using LLM if available
-            if self.llm:
-                try:
-                    from langchain_core.prompts import ChatPromptTemplate
-                    
-                    # Create context-aware prompt
-                    context_prompt = ""
-                    if conversation_context:
-                        context_prompt = f"""
-                        Lịch sử hội thoại trước đó:
-                        {conversation_context}
-                        
-                        """
-                    
-                    prompt = ChatPromptTemplate.from_template(f"""
-                    Bạn là một trợ lý AI chuyên về tìm kiếm và trả lời dựa trên tài liệu dự án. Hãy tập trung vào việc tìm kiếm thông tin cụ thể trong tài liệu được cung cấp.
-
-                    {context_prompt}Thông tin từ tài liệu dự án:
-                    {{context}}
-
-                    Câu hỏi của người dùng: {{question}}
-
-                    Hướng dẫn trả lời:
-                    1. **Chỉ trả lời dựa trên thông tin từ tài liệu dự án được cung cấp**
-                    2. **Nếu câu hỏi về nội dung cụ thể**: Tìm kiếm thông tin liên quan và trả lời dựa trên tài liệu
-                    3. **Nếu câu hỏi về "có bao nhiêu"**: Đưa ra số lượng chính xác từ tài liệu
-                    4. **Nếu câu hỏi về tóm tắt**: Tạo tóm tắt ngắn gọn, súc tích theo yêu cầu cụ thể**
-                    5. **Luôn trả lời dựa trên thông tin tìm được, không dựa vào kiến thức chung**
-                    6. **Nếu không tìm thấy thông tin liên quan**: Nói rõ "Không tìm thấy thông tin này trong tài liệu dự án"
-                    7. **Sử dụng context từ cuộc trò chuyện trước đó nếu có để hiểu rõ hơn về câu hỏi**
-                    8. **Không trích dẫn nguyên văn, hãy diễn đạt lại bằng lời của bạn**
-                    9. **Luôn nhắc nhở rằng bạn chỉ trả lời dựa trên tài liệu dự án**
-
-                    Trả lời:
-                    """)
-                    
-                    chain = prompt | self.llm
-                    response = await chain.ainvoke({
-                        "context": context,
-                        "question": question
-                    })
-                    
-                    answer = response.content
-                    
-                except Exception as e:
-                    print(f"❌ Error generating answer with LLM: {str(e)}")
-                    answer = f"Dựa trên thông tin tìm được từ tài liệu dự án, đây là những điểm chính:\n\n{context[:500]}..."
-            else:
-                # Fallback: return context if no LLM available
-                answer = f"Dựa trên thông tin tìm được từ tài liệu dự án, đây là những điểm chính:\n\n{context[:500]}..."
-            
-            # Prepare sources
-            sources = []
-            for result in search_results:
-                sources.append({
-                    "content": result["chunk"][:200] + "...",
-                    "filename": result["metadata"]["filename"],
-                    "score": result["score"]
-                })
-            
-            return {
-                "answer": answer,
-                "sources": sources,
-                "chunks_used": len(search_results),
-                "total_chunks": len(self.document_chunks)
-            }
+            # Sử dụng Azure OpenAI Chat để xử lý kết quả RAG
+            print(f"🚀 Processing with Azure OpenAI Chat after RAG search...")
+            return await self.query_with_azure_chat(question, search_results, conversation_context)
             
         except Exception as e:
             print(f"❌ Error querying RAG system: {str(e)}")
@@ -571,7 +600,8 @@ class RAGService:
                 "answer": f"Xin lỗi, có lỗi xảy ra khi xử lý câu hỏi: {str(e)}",
                 "sources": [],
                 "chunks_used": 0,
-                "total_chunks": len(self.document_chunks)
+                "total_chunks": len(self.document_chunks),
+                "processing_method": "error"
             }
 
     async def summarize_document(self, document_name: str) -> Dict:

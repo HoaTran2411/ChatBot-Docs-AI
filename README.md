@@ -9,6 +9,7 @@ Hệ thống AI Chatbot với khả năng tìm kiếm và trả lời dựa trê
 - **Upload và quản lý tài liệu**: Hỗ trợ file TXT và PDF với validation
 - **Tìm kiếm thông minh**: Sử dụng FAISS vector database với semantic search
 - **Chat với AI**: Tương tác với tài liệu dự án thông qua chatbot RAG
+- **🤖 Azure OpenAI Chat Integration**: Tự động xử lý kết quả RAG search thông qua Azure OpenAI Chat để tạo câu trả lời chất lượng cao
 - **Tóm tắt tự động**: Tự động tóm tắt nội dung tài liệu
 - **Tìm kiếm nâng cao**: Tìm kiếm theo relevance score và group theo document
 - **Giao diện web**: React frontend với Tailwind CSS giống ChatGPT
@@ -16,6 +17,48 @@ Hệ thống AI Chatbot với khả năng tìm kiếm và trả lời dựa trê
 - **Recent Documents**: Click để xem tài liệu trực tiếp từ sidebar
 - **API RESTful**: FastAPI backend với function calling
 - **Project-focused**: Chuyên biệt cho tài liệu dự án, không sử dụng kiến thức chung
+
+## 🤖 Azure OpenAI Chat Integration
+
+Hệ thống RAG đã được nâng cấp để tích hợp hoàn toàn với Azure OpenAI Chat:
+
+### 🔄 **Luồng xử lý mới:**
+
+1. **RAG Search**: Tìm kiếm semantic trong tài liệu sử dụng FAISS vector database
+2. **Context Preparation**: Chuẩn bị context từ kết quả search với metadata đầy đủ
+3. **Azure OpenAI Chat**: Gửi context và câu hỏi đến Azure OpenAI để xử lý
+4. **Response Generation**: Azure OpenAI tạo câu trả lời chất lượng cao dựa trên context
+5. **Frontend Display**: Hiển thị kết quả với thông tin về processing method và model
+
+### 🎯 **Lợi ích:**
+
+- **Chất lượng cao hơn**: Câu trả lời được tạo bởi Azure OpenAI thay vì chỉ context đơn giản
+- **Context-aware**: Sử dụng lịch sử hội thoại để hiểu rõ hơn về câu hỏi
+- **Project-focused**: Chỉ trả lời dựa trên tài liệu dự án, không sử dụng kiến thức chung
+- **Fallback support**: Tự động chuyển về fallback mode nếu Azure OpenAI không khả dụng
+- **Real-time monitoring**: Hiển thị processing method và model được sử dụng
+
+### 🔧 **Cấu hình cần thiết:**
+
+```env
+# Azure OpenAI Configuration
+AZURE_OPENAI_API_KEY=your_api_key
+AZURE_OPENAI_EMBEDDING_API_KEY=your_embedding_key
+AZURE_OPENAI_ENDPOINT=https://your-endpoint.openai.azure.com/
+AZURE_OPENAI_API_VERSION=2024-06-01
+
+# Model Configuration
+EMBEDDING_MODEL=text-embedding-3-small
+CHAT_MODEL=GPT-4o-mini
+```
+
+### 📊 **Processing Methods:**
+
+- **`azure_openai_chat`**: Xử lý thành công qua Azure OpenAI Chat
+- **`fallback`**: Fallback mode khi Azure OpenAI không khả dụng
+- **`document_summary`**: Tóm tắt tài liệu cụ thể
+- **`file_list`**: Liệt kê danh sách tài liệu
+- **`no_search_results`**: Không tìm thấy kết quả search
 
 ## 📁 Cấu trúc dự án
 
@@ -277,6 +320,12 @@ FAISS_INDEX_DIR=app/data/faiss_index
 
 ```bash
 cd backend
+
+# Test Azure OpenAI Chat integration
+python test_azure_openai_integration.py
+
+# Demo Azure OpenAI Chat features
+python demo_azure_openai_chat.py
 
 # Test RAG service
 python test_chat_search.py

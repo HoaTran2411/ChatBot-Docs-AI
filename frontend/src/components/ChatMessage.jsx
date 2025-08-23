@@ -130,11 +130,34 @@ const ChatMessage = ({ message }) => {
                 {formatTimestamp(message.timestamp)}
               </p>
               
-              {message.chunksUsed > 0 && (
-                <span className="text-xs text-gray-500">
-                  Sử dụng {message.chunksUsed} chunks
-                </span>
-              )}
+              <div className="flex items-center space-x-3">
+                {message.chunksUsed > 0 && (
+                  <span className="text-xs text-gray-500">
+                    Sử dụng {message.chunksUsed} chunks
+                  </span>
+                )}
+                
+                {/* Hiển thị thông tin về processing method và model */}
+                {message.metadata && (
+                  <div className="flex items-center space-x-2">
+                    {message.metadata.processing_method && (
+                      <span className="text-xs px-2 py-1 bg-blue-100 text-blue-700 rounded-full">
+                        {message.metadata.processing_method === 'azure_openai_chat' ? '🤖 Azure OpenAI' : 
+                         message.metadata.processing_method === 'fallback' ? '⚠️ Fallback' :
+                         message.metadata.processing_method === 'document_summary' ? '📝 Summary' :
+                         message.metadata.processing_method === 'file_list' ? '📚 File List' :
+                         message.metadata.processing_method}
+                      </span>
+                    )}
+                    
+                    {message.metadata.model_used && message.metadata.model_used !== 'unknown' && (
+                      <span className="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full">
+                        {message.metadata.model_used}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

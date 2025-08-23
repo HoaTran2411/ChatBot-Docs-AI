@@ -48,6 +48,7 @@ class ChatResponse(BaseModel):
     timestamp: datetime
     context_used: List[str] = []
     history_summary: Optional[str] = None
+    metadata: Optional[dict] = None  # Thêm metadata để lưu thông tin xử lý
 
 class SessionListResponse(BaseModel):
     sessions: List[ChatSession]

@@ -37,41 +37,22 @@ chat_history = []
 @router.post("/chat", response_model=LegacyChatResponse)
 async def chat_with_rag_legacy(chat_message: LegacyChatMessage):
     """
-    Gửi tin nhắn và nhận phản hồi từ RAG system
+    Gửi tin nhắn và nhận phản hồi từ RAG system với Azure OpenAI Chat
     """
     try:
+        print(f"📨 Legacy chat endpoint: {chat_message.message[:100]}...")
+        
         # Validate input
         if not chat_message.message.strip():
             raise HTTPException(status_code=400, detail="Tin nhắn không được để trống")
         
-        # Check for special commands
-        message_lower = chat_message.message.lower().strip()
+        # Query RAG system with Azure OpenAI Chat
+        response = await rag_service.query(
+            question=chat_message.message,
+            top_k=chat_message.top_k or 5
+        )
         
-        # Handle document list request
-        if any(keyword in message_lower for keyword in ["danh sách", "list", "tài liệu", "documents", "files"]):
-            documents = rag_service.list_documents()
-            
-            if not documents:
-                answer = "Hiện tại chưa có tài liệu nào được upload. Vui lòng upload một số tài liệu để bắt đầu."
-            else:
-                answer = f"📚 **Danh sách tài liệu hiện có trong hệ thống ({len(documents)} tài liệu):**\n\n"
-                for i, doc in enumerate(documents, 1):
-                    answer += f"{i}. **{doc['original_filename']}**\n"
-                    answer += f"   - Loại file: {doc['file_type']}\n"
-                    answer += f"   - Chunks trong RAG: {doc['chunk_count']}\n\n"
-            
-            response = {
-                "answer": answer,
-                "sources": [{"content": f"Document: {doc['original_filename']}", "filename": doc['filename'], "score": 1.0} for doc in documents],
-                "chunks_used": 0,
-                "total_chunks": len(rag_service.document_chunks)
-            }
-        else:
-            # Query RAG system for normal questions
-            response = await rag_service.query(
-                question=chat_message.message,
-                top_k=chat_message.top_k
-            )
+        print(f"✅ Legacy chat response: {response.get('processing_method', 'unknown')} method")
         
         # Add to chat history
         from datetime import datetime
@@ -81,7 +62,9 @@ async def chat_with_rag_legacy(chat_message: LegacyChatMessage):
             "user_message": chat_message.message,
             "ai_response": response["answer"],
             "timestamp": current_time,
-            "sources_count": len(response["sources"])
+            "sources_count": len(response["sources"]),
+            "processing_method": response.get("processing_method", "unknown"),
+            "model_used": response.get("model_used", "unknown")
         }
         chat_history.append(chat_entry)
         
@@ -99,7 +82,9 @@ async def chat_with_rag_legacy(chat_message: LegacyChatMessage):
         )
         
     except Exception as e:
-        print(f"❌ Error in chat_with_rag: {str(e)}")
+        print(f"❌ Error in legacy chat_with_rag: {str(e)}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Lỗi khi xử lý chat: {str(e)}")
 
 # New session-based endpoints
@@ -134,9 +119,11 @@ async def get_user_sessions(user_id: str):
 @router.post("/chat/sessions/{session_id}/message", response_model=ChatResponse)
 async def send_message_with_session(session_id: str, request: ChatRequest):
     """
-    Gửi tin nhắn trong session cụ thể với context history
+    Gửi tin nhắn trong session cụ thể với context history và Azure OpenAI Chat
     """
     try:
+        print(f"📨 Processing message in session {session_id}: {request.message[:100]}...")
+        
         # Validate session
         session = chat_session_service.get_session(session_id)
         if not session:
@@ -149,13 +136,18 @@ async def send_message_with_session(session_id: str, request: ChatRequest):
         conversation_context = ""
         if request.include_history:
             conversation_context = chat_session_service.get_session_context(session_id, request.history_limit)
+            print(f"📚 Conversation context loaded: {len(conversation_context)} characters")
         
         # Query RAG system with conversation context
+        print(f"🔍 Querying RAG system with Azure OpenAI Chat...")
         rag_response = await rag_service.query(
             question=request.message,
             top_k=5,
             conversation_context=conversation_context
         )
+        
+        print(f"✅ RAG response received: {rag_response.get('processing_method', 'unknown')} method")
+        print(f"📊 Chunks used: {rag_response.get('chunks_used', 0)}")
         
         # Save message to session
         chat_message = chat_session_service.add_message(
@@ -166,7 +158,9 @@ async def send_message_with_session(session_id: str, request: ChatRequest):
             metadata={
                 "sources": rag_response["sources"],
                 "chunks_used": rag_response["chunks_used"],
-                "total_chunks": rag_response["total_chunks"]
+                "total_chunks": rag_response["total_chunks"],
+                "processing_method": rag_response.get("processing_method", "unknown"),
+                "model_used": rag_response.get("model_used", "unknown")
             }
         )
         
@@ -182,10 +176,19 @@ async def send_message_with_session(session_id: str, request: ChatRequest):
             response=rag_response["answer"],
             timestamp=chat_message.timestamp,
             context_used=conversation_context.split('\n\n') if conversation_context else [],
-            history_summary=context_summary
+            history_summary=context_summary,
+            metadata={
+                "processing_method": rag_response.get("processing_method", "unknown"),
+                "model_used": rag_response.get("model_used", "unknown"),
+                "chunks_used": rag_response.get("chunks_used", 0),
+                "total_chunks": rag_response.get("total_chunks", 0)
+            }
         )
         
     except Exception as e:
+        print(f"❌ Error in send_message_with_session: {str(e)}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Lỗi khi xử lý tin nhắn: {str(e)}")
 
 @router.post("/chat/summarize")
